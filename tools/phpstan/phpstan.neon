@@ -1,0 +1,12 @@
+parameters:
+  # Check only that returned values match the return types, none of the PHPStan levels.
+  customRulesetUsed: true
+  paths:
+    - ../../CRM
+    - ../../Civi
+    - ../../ext
+    - ../../tests/phpunit
+
+rules:
+  - PHPStan\Rules\Functions\ReturnTypeRule
+  - PHPStan\Rules\Methods\ReturnTypeRule
