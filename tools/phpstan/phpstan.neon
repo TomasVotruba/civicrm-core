@@ -1,5 +1,5 @@
 parameters:
-  # Check only that returned values match the return types, none of the PHPStan levels.
+  # Check only that params, returns and properties have a type, none of the PHPStan levels.
   customRulesetUsed: true
   paths:
     - ../../CRM
@@ -8,5 +8,8 @@ parameters:
     - ../../tests/phpunit
 
 rules:
-  - PHPStan\Rules\Functions\ReturnTypeRule
-  - PHPStan\Rules\Methods\ReturnTypeRule
+  - PHPStan\Rules\Functions\MissingFunctionParameterTypehintRule
+  - PHPStan\Rules\Functions\MissingFunctionReturnTypehintRule
+  - PHPStan\Rules\Methods\MissingMethodParameterTypehintRule
+  - PHPStan\Rules\Methods\MissingMethodReturnTypehintRule
+  - PHPStan\Rules\Properties\MissingPropertyTypehintRule
