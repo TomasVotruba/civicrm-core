@@ -188,10 +188,6 @@ trait DataSourceTrait {
 
   /**
    * Get column names from the headers - munging to lower case etc.
-   *
-   * @param array $headers
-   *
-   * @return array
    */
   protected function getColumnNamesFromHeaders(array $headers): array {
     $strtolower = function_exists('mb_strtolower') ? 'mb_strtolower' : 'strtolower';
@@ -232,10 +228,6 @@ trait DataSourceTrait {
    *
    * The result is an array like 'column_1', column_2'. SQL columns
    * cannot start with a number.
-   *
-   * @param array $row
-   *
-   * @return array
    */
   protected function getColumnNamesForUnnamedColumns(array $row): array {
     $columns = [];

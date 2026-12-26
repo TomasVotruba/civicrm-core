@@ -25,8 +25,6 @@ class MembershipParser extends ImportParser {
 
   /**
    * Array of metadata for all available fields.
-   *
-   * @var array
    */
   protected array $fieldMetadata = [];
 
@@ -281,9 +279,6 @@ class MembershipParser extends ImportParser {
   }
 
   /**
-   * @param string $contactType
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getImportableFields(string $contactType = 'Individual'): array {

@@ -1160,10 +1160,6 @@ INNER JOIN  civicrm_membership membership2 ON membership1.membership_type_id = m
    * 'real' data like address information or an email address. If not they are not merge candidates.
    *
    * This returns data like street_address but not metadata like is_primary, on_hold etc.
-   *
-   * @param array $location
-   *
-   * @return array
    */
   public static function getLocationDataFields(array $location): array {
     $keysToIgnore = array_merge(self::ignoredFields(), ['display', 'location_type_id']);
@@ -1831,9 +1827,6 @@ INNER JOIN  civicrm_membership membership2 ON membership1.membership_type_id = m
    * This is basically the contact metadata, augmented with fields to
    * represent email greeting, postal greeting & addressee.
    *
-   * @param bool $checkPermissions
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */
@@ -2276,10 +2269,6 @@ INNER JOIN  civicrm_membership membership2 ON membership1.membership_type_id = m
    * Get fields that should not be transferred.
    *
    * This is primarily because they are calculated.
-   *
-   * @param string $type
-   *
-   * @return array
    */
   protected static function ignoredFields(string $type = 'location'): array {
     $keysToIgnore = [
@@ -2314,11 +2303,6 @@ INNER JOIN  civicrm_membership membership2 ON membership1.membership_type_id = m
   /**
    * Get the field value & label for the given field.
    *
-   * @param string $field
-   * @param array $contact
-   * @param bool $checkPermissions
-   *
-   * @return array
    * @throws \Exception
    */
   private static function getFieldValueAndLabel(string $field, array $contact, bool $checkPermissions): array {
@@ -2365,11 +2349,6 @@ INNER JOIN  civicrm_membership membership2 ON membership1.membership_type_id = m
 
   /**
    * Build up the location block for the contact in dedupe-screen display format.
-   *
-   * @param int $cid
-   * @param array $blockInfo
-   *
-   * @return array
    *
    * @throws \CRM_Core_Exception
    */

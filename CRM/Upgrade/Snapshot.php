@@ -208,10 +208,6 @@ class CRM_Upgrade_Snapshot {
   }
 
   /**
-   * @param \CRM_Queue_TaskContext $ctx
-   * @param string $sql
-   *
-   * @return bool
    * @noinspection PhpUnusedParameterInspection
    */
   public static function insertSnapshotTask(CRM_Queue_TaskContext $ctx, string $sql): bool {

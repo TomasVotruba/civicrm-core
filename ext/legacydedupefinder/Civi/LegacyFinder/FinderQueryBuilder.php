@@ -166,9 +166,6 @@ class FinderQueryBuilder {
    * Generally this is along the lines of entity_table = civicrm_contact
    * although for the contact table it could be the id restriction.
    *
-   * @param string $tableName
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   private function getRuleTableFilter(string $tableName): string {
@@ -186,9 +183,6 @@ class FinderQueryBuilder {
   }
 
   /**
-   * @param array $rule
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    * @noinspection DuplicatedCode
    */

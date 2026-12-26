@@ -71,9 +71,6 @@ class CRM_Event_BAO_ChangeFeeSelectionTest extends CiviUnitTestCase {
   /**
    * Get the total income from the participant record.
    *
-   * @param int $participantID
-   *
-   * @return int
    * @noinspection PhpDocMissingThrowsInspection
    * @noinspection PhpUnhandledExceptionInspection
    */
@@ -583,13 +580,6 @@ class CRM_Event_BAO_ChangeFeeSelectionTest extends CiviUnitTestCase {
     return $order->getPriceFieldsMetadata();
   }
 
-  /**
-   * @param int|null $participantFee
-   *
-   * @param array $priceSetParams
-   *
-   * @return void
-   */
   private function submitForm(?int $participantFee = NULL, array $priceSetParams = []): void {
     $this->getTestForm('CRM_Event_Form_ParticipantFeeSelection', $priceSetParams + [
       $this->getPriceFieldFormLabel('PaidEvent') => $participantFee,
@@ -1149,10 +1139,6 @@ class CRM_Event_BAO_ChangeFeeSelectionTest extends CiviUnitTestCase {
 
   /**
    * Get the qty, line_total and id of the line item for a price field value.
-   *
-   * @param int $priceFieldValueID
-   *
-   * @return array
    */
   private function getLineItemForPriceFieldValue(int $priceFieldValueID): array {
     return LineItem::get(FALSE)

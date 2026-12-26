@@ -429,9 +429,6 @@ class CRM_Contact_BAO_Contact extends CRM_Contact_DAO_Contact {
    * - Individuals need a first_name or last_name
    * - Organizations need organization_name
    * - Households need household_name
-   *
-   * @param array $contact
-   * @return bool
    */
   public static function hasName(array $contact): bool {
     $nameFields = [
@@ -735,9 +732,6 @@ WHERE     civicrm_contact.id = " . CRM_Utils_Type::escape($id, 'Integer');
    *
    * Call this via the api, not directly.
    *
-   * @param \CRM_Contact_DAO_Contact $contact
-   *
-   * @return bool
    * @throws \CRM_Core_Exception
    */
   protected static function contactTrash(CRM_Contact_DAO_Contact $contact): bool {
@@ -839,9 +833,6 @@ WHERE     civicrm_contact.id = " . CRM_Utils_Type::escape($id, 'Integer');
 
   /**
    * Get the CMS user id
-   *
-   * @param int $contactId
-   * @return int
    */
   private static function getUFId(int $contactId): int {
     // Note: we're not using CRM_Core_BAO_UFMatch::getUFId() because that's cached.
@@ -3366,11 +3357,6 @@ LEFT JOIN civicrm_address ON ( civicrm_address.contact_id = civicrm_contact.id )
 
   /**
    * Get the template string for the given greeting.
-   *
-   * @param string $greetingType
-   * @param CRM_Contact_DAO_Contact $contact
-   *
-   * @return string
    */
   private static function getTemplateForGreeting(string $greetingType, CRM_Contact_DAO_Contact $contact): string {
     $customFieldName = $greetingType . '_custom';
@@ -3436,9 +3422,6 @@ LEFT JOIN civicrm_address ON ( civicrm_address.contact_id = civicrm_contact.id )
   }
 
   /**
-   * @param array $dedupeParams
-   * @param array $contextParams
-   * @return array
    * @throws CRM_Core_Exception
    */
   public static function findDuplicates(array $dedupeParams, array $contextParams = []): array {

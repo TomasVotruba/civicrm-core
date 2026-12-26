@@ -1996,10 +1996,6 @@ class CRM_Contribute_Form_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Get the contribution form object.
-   *
-   * @param array $formValues
-   *
-   * @return \CRM_Contribute_Form_Contribution
    */
   protected function getContributionForm(array $formValues): CRM_Contribute_Form_Contribution {
     /** @var CRM_Contribute_Form_Contribution $form */

@@ -37,15 +37,11 @@ class CRM_Core_Payment_PayPalIPN {
 
   /**
    * The ContributionRecur ID (NULL if not set)
-   *
-   * @var int|null
    */
   private ?int $contributionRecurID = NULL;
 
   /**
    * The Contact ID associated with the IPN/Payment
-   *
-   * @var int|null
    */
   private ?int $contactID = NULL;
 
@@ -86,10 +82,6 @@ class CRM_Core_Payment_PayPalIPN {
   }
 
   /**
-   * @param array $input
-   *
-   * @return void
-   *
    * @throws \CRM_Core_Exception
    */
   public function recur(array $input): void {
@@ -230,9 +222,6 @@ class CRM_Core_Payment_PayPalIPN {
   }
 
   /**
-   * @param array $input
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    */
   public function single(array $input): void {
@@ -381,10 +370,6 @@ class CRM_Core_Payment_PayPalIPN {
   /**
    * Get PaymentProcessorID for PayPal
    *
-   * @param array $input
-   * @param int|null $contributionRecurID
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   public function getPayPalPaymentProcessorID(array $input, ?int $contributionRecurID): int {

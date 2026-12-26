@@ -40,11 +40,6 @@ trait ContributionPageTestTrait {
    *
    * Generally this function is not called directly -
    * use contributionPageCreatePaid.
-   *
-   * @param array $contributionPageValues
-   * @param string $identifier
-   *
-   * @return array
    */
   public function contributionPageCreate(array $contributionPageValues = [], string $identifier = 'ContributionPage'): array {
     $contributionPageDefaults = [
@@ -158,10 +153,6 @@ trait ContributionPageTestTrait {
    *
    * If only one has been created it will be selected. Otherwise
    * you should pass in the appropriate identifier.
-   *
-   * @param string $identifier
-   *
-   * @return int
    */
   protected function getContributionPageID(string $identifier = 'ContributionPage'): int {
     if (isset($this->ids['ContributionPage'][$identifier])) {
@@ -504,10 +495,6 @@ trait ContributionPageTestTrait {
 
   /**
    * Get suitable values for submitting the contribution form with a billing block.
-   *
-   * @param string $processorIdentifier
-   *
-   * @return array
    */
   protected function getBillingSubmitValues(string $processorIdentifier = 'dummy'): array {
     // @todo determine the fields from the processor.

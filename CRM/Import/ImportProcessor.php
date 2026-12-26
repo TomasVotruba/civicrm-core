@@ -465,10 +465,6 @@ class CRM_Import_ImportProcessor {
 
   /**
    * Get the metadata for the field.
-   *
-   * @param string $fieldName
-   *
-   * @return array
    */
   protected function getFieldMetadata(string $fieldName): array {
     return $this->getMetadata()[$fieldName] ?? CRM_Contact_BAO_Contact::importableFields('All')[$fieldName];
@@ -478,10 +474,6 @@ class CRM_Import_ImportProcessor {
    * Is the field valid for this import.
    *
    * If not defined in metadata is is not valid.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   public function isValidField(string $fieldName): bool {
     return isset($this->getMetadata()[$fieldName]) || isset(CRM_Contact_BAO_Contact::importableFields('All')[$fieldName]);

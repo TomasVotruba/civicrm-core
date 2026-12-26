@@ -290,9 +290,6 @@ class CRM_Utils_PDF_Utils {
 
   /**
    * Get location of cache folder.
-   *
-   * @param array $settings
-   * @return string
    */
   private static function getCacheDir(array $settings): string {
     // Use subfolder of custom font dir if it is writable

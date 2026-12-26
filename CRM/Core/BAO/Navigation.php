@@ -462,8 +462,6 @@ class CRM_Core_BAO_Navigation extends CRM_Core_DAO_Navigation {
   /**
    * Mark the current "navigation" data as invalid for one or all contacts.
    *
-   * @param int $contactID
-   * @return string
    * @throws \Civi\Core\Exception\DBQueryException
    * @internal
    */

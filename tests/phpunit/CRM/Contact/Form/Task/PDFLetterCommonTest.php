@@ -138,13 +138,6 @@ class CRM_Contact_Form_Task_PDFLetterCommonTest extends CiviUnitTestCase {
     $this->fail('line should be unreachable');
   }
 
-  /**
-   * @param array $formValues
-   * @param array $contactIDs
-   * @param bool|null $isLiveMode
-   *
-   * @return \CRM_Contact_Form_Task_PDF
-   */
   protected function getPDFForm(array $formValues, array $contactIDs, ?bool $isLiveMode = TRUE): CRM_Contact_Form_Task_PDF {
     // pretty cludgey.
     $_REQUEST['cid'] = $contactIDs[0];

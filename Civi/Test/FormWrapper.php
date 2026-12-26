@@ -161,10 +161,6 @@ class FormWrapper {
 
   /**
    * Process a CiviCRM form.
-   *
-   * @param int $state
-   *
-   * @return \Civi\Test\FormWrapper
    */
   public function processForm(int $state = self::SUBMITTED): self {
     \CRM_Core_Smarty::singleton()->pushScope([]);

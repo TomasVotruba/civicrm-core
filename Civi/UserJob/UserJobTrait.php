@@ -49,10 +49,6 @@ trait UserJobTrait {
 
   /**
    * Set user job ID.
-   *
-   * @param int $userJobID
-   *
-   * @return self
    */
   public function setUserJobID(int $userJobID): self {
     $this->userJobID = $userJobID;

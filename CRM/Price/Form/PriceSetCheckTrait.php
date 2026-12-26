@@ -33,10 +33,6 @@ trait CRM_Price_Form_PriceSetCheckTrait {
 
   /**
    * Get the id of the price set a price field belongs to.
-   *
-   * @param int $fieldId
-   *
-   * @return int
    */
   protected function getPriceSetIdForField(int $fieldId): int {
     $setId = $fieldId ? (int) CRM_Core_DAO::getFieldValue('CRM_Price_DAO_PriceField', $fieldId, 'price_set_id') : 0;

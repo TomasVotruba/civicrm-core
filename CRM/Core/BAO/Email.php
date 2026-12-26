@@ -380,10 +380,6 @@ AND    reset_date IS NULL
   /**
    * Get default text for a message with the signature from the email sender populated.
    *
-   * @param int $emailID
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */

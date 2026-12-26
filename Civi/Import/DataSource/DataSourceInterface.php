@@ -98,19 +98,10 @@ interface DataSourceInterface {
    */
   public function getColumnHeaders(): array;
 
-  /**
-   * @param int $limit
-   *
-   * @return self
-   */
   public function setLimit(int $limit): self;
 
   /**
    * Set the statuses to be retrieved.
-   *
-   * @param array $statuses
-   *
-   * @return self
    */
   public function setStatuses(array $statuses): self;
 

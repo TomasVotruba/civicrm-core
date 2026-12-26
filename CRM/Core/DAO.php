@@ -883,9 +883,6 @@ class CRM_Core_DAO extends DB_DataObject {
 
   /**
    * Set custom parameters to be saved by save().
-   *
-   * @param array $customParams
-   * @return static
    */
   public function setCustomParams(array $customParams): static {
     $this->_customParams = $customParams;
@@ -3358,11 +3355,6 @@ SELECT contact_id
 
   /**
    * Format raw selectWhereClauses into SQL strings per field.
-   *
-   * @param array $selectWhereClauses
-   * @param string $tableAlias
-   * @param array $fields
-   * @return array
    */
   public static function formatSelectWhereClauses(array $selectWhereClauses, string $tableAlias, array $fields): array {
     $finalClauses = [];

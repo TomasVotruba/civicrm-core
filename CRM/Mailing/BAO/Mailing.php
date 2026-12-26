@@ -399,9 +399,6 @@ class CRM_Mailing_BAO_Mailing extends CRM_Mailing_DAO_Mailing {
    * 'schedule mailings' and 'approve mailings' can update certain fields,
    * but can't create.
    *
-   * @param array $params
-   *
-   * @return array
    * @throws \Civi\API\Exception\UnauthorizedException
    */
   protected static function processWorkflowPermissions(array $params): array {

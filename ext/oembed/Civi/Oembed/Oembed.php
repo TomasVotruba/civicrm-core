@@ -112,9 +112,6 @@ class Oembed extends AutoService {
 
   /**
    * Do we permit embedding of this route?
-   *
-   * @param string $path
-   * @return bool
    */
   public function isAllowedRoute(string $path): bool {
     return \Civi::service('iframe.router')->isAllowedRoute($path) && !preg_match(';^civicrm/(ajax|asset);', $path);

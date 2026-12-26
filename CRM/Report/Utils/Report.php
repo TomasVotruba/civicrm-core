@@ -18,8 +18,6 @@ class CRM_Report_Utils_Report {
 
   /**
    * Whether the last processed report was skipped because it had no rows.
-   *
-   * @var bool
    */
   public static bool $skippedEmpty = FALSE;
 
@@ -326,11 +324,6 @@ WHERE  inst.report_id = %1";
 
   /**
    * Check if user has permission to access a report instance.
-   *
-   * @param int $instanceId
-   * @param int|null $contactId
-   *
-   * @return bool
    */
   public static function checkInstancePermission(int $instanceId, ?int $contactId = NULL): bool {
     if (!$instanceId || !CRM_Core_DAO::getFieldValue('CRM_Report_BAO_ReportInstance', $instanceId, 'id')) {

@@ -741,11 +741,6 @@ class CRM_Contribute_Form_Contribution_ConfirmTest extends CiviUnitTestCase {
   /**
    * Create a basic contribution page.
    *
-   * @param array $params
-   * @param bool $isDefaultContributionPriceSet
-   *
-   * @return int
-   *
    * @noinspection PhpDocMissingThrowsInspection
    * @noinspection PhpUnhandledExceptionInspection
    */

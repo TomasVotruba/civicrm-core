@@ -548,11 +548,6 @@ MODIFY      {$columnName} varchar( $length )
 
   /**
    * Check if the table has an index matching the name.
-   *
-   * @param string $tableName
-   * @param string $indexName
-   *
-   * @return bool
    */
   public static function checkIfIndexExists(string $tableName, string $indexName): bool {
     $result = CRM_Core_DAO::executeQuery(
@@ -609,11 +604,6 @@ MODIFY      {$columnName} varchar( $length )
 
   /**
    * Remove a foreign key from a table if it exists.
-   *
-   * @param string $table_name
-   * @param string $constraint_name
-   *
-   * @return bool
    */
   public static function safeRemoveFK(string $table_name, string $constraint_name): bool {
     if (self::checkFKExists($table_name, $constraint_name)) {

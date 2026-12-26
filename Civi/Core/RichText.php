@@ -108,9 +108,6 @@ class RichText extends \Civi\Core\Service\AutoService {
 
   /**
    * Get the definition of a specific rich-text format.
-   *
-   * @param string $name
-   * @return array|null
    */
   public function getFormat(string $name): array {
     $this->formats ??= $this->loadFormats();

@@ -24,9 +24,6 @@ class CRM_Upgrade_DispatchPolicy {
    * doStuff();
    * unset($cleanup);
    * @endCode
-   *
-   * @param string $name
-   * @return \CRM_Utils_AutoClean
    */
   public static function useTemporarily(string $name): CRM_Utils_AutoClean {
     Civi::dispatcher()->setDispatchPolicy(\CRM_Upgrade_DispatchPolicy::get($name));

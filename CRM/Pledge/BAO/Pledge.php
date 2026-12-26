@@ -716,10 +716,6 @@ GROUP BY  currency
   }
 
   /**
-   * @param array $params
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    */
   public static function updatePledgeStatus(array $params): array {

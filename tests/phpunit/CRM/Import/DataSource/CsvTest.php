@@ -147,10 +147,6 @@ class CRM_Import_DataSource_CsvTest extends CiviUnitTestCase {
   /**
    * Test submitting the datasource form.
    *
-   * @param string $csvFileName
-   *
-   * @return \CRM_Contact_Import_Form_DataSource
-   *
    * @throws \CRM_Core_Exception
    */
   protected function submitDatasourceForm(string $csvFileName): CRM_Contact_Import_Form_DataSource {

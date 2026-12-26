@@ -327,10 +327,6 @@ abstract class CRM_Import_Form_DataSource extends CRM_Import_Forms {
 
   /**
    * Set dataSource default values.
-   *
-   * @param array $dataSourceDefaults
-   *
-   * @return self
    */
   public function setDataSourceDefaults(array $dataSourceDefaults): self {
     $this->dataSourceDefaults = $dataSourceDefaults;

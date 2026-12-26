@@ -131,10 +131,6 @@ class CRM_Member_BAO_MembershipPayment extends CRM_Member_DAO_MembershipPayment 
    * This is a helper function towards deprecating/removing MembershipPayment
    * It checks for memberships linked via MembershipPayment with missing LineItems
    *
-   * @param int $contributionID
-   * @param array $membershipIDsWithLineItems
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    * @internal
    */
@@ -160,10 +156,6 @@ class CRM_Member_BAO_MembershipPayment extends CRM_Member_DAO_MembershipPayment 
   /**
    * Delete the records that are associated with this Membership Payment.
    *
-   * @param int $membershipId
-   * @param bool $preserveContrib
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    * @internal
    */

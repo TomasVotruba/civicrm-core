@@ -153,11 +153,6 @@ NETHERLANDS S', $rows[$this->ids['Contact']['collins']][0]);
     $this->assertSame(0, $pdf->countY);
   }
 
-  /**
-   * @param array $submitValues
-   *
-   * @return \CRM_Utils_PDF_Label
-   */
   protected function submitFormGetPdf(array $submitValues): CRM_Utils_PDF_Label {
     $criteria = ['radio_ts' => 'ts_all', ['contact_id', 'IN', $this->ids['Contact']]];
     $form = $this->getTestForm('CRM_Contact_Form_Search_Basic', $criteria)
@@ -168,11 +163,6 @@ NETHERLANDS S', $rows[$this->ids['Contact']['collins']][0]);
 
   /**
    * Get the default address we expect for our test contact with the default string.
-   *
-   * @param string $identifier
-   * @param bool $isPrimary
-   *
-   * @return string
    */
   protected function getExpectedAddress(string $identifier, bool $isPrimary = TRUE): string {
     if ($identifier === 'souza') {
@@ -258,11 +248,6 @@ NETHERLANDS';
     $tokens['test'] = ['last_initial' => 'last_initial'];
   }
 
-  /**
-   * @param array $submitValues
-   *
-   * @return array
-   */
   public function submitForm(array $submitValues): array {
     $criteria = ['radio_ts' => 'ts_all', ['contact_id', 'IN', $this->ids['Contact']]];
     $form = $this->getTestForm('CRM_Contact_Form_Search_Basic', $criteria)

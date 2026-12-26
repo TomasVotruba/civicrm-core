@@ -71,10 +71,6 @@ class ActionMapping extends \Civi\ActionSchedule\MappingBase {
       ->execute()->getArrayCopy();
   }
 
-  /**
-   * @param array|null $entityValue
-   * @return array
-   */
   public function getStatusLabels(?array $entityValue): array {
     if (!$entityValue) {
       return [];
@@ -91,10 +87,6 @@ class ActionMapping extends \Civi\ActionSchedule\MappingBase {
     return $fieldNames;
   }
 
-  /**
-   * @param array|null $entityValue
-   * @return array
-   */
   public function getDateFields(?array $entityValue = NULL): array {
     if (!$entityValue) {
       return [];

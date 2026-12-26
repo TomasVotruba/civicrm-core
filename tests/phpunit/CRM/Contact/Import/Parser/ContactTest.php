@@ -2235,10 +2235,6 @@ class CRM_Contact_Import_Parser_ContactTest extends CiviUnitTestCase {
    * The mapper format is converted to the array that would be submitted by the form
    * and is keyed by row number with the meaning of the fields depending on
    * the selection.
-   *
-   * @param array $fieldMapping
-   *
-   * @return array
    */
   protected function getMapperFromFieldMappingFormat(array $fieldMapping): array {
     $mapper = [];

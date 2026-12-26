@@ -110,22 +110,14 @@ class CRM_Financial_BAO_Order {
   /**
    * Values that should be used to create a ContributionRecur.
    * A ContributionRecur will be created if at least frequency_unit is set
-   *
-   * @var array
    */
   private array $contributionRecurValues;
 
   /**
    * The existing ContributionRecur ID if there is one
-   * @var int|null
    */
   private ?int $existingContributionRecurID = NULL;
 
-  /**
-   * @param bool $isExcludeExpiredFields
-   *
-   * @return CRM_Financial_BAO_Order
-   */
   public function setIsExcludeExpiredFields(bool $isExcludeExpiredFields): CRM_Financial_BAO_Order {
     $this->isExcludeExpiredFields = $isExcludeExpiredFields;
     return $this;
@@ -165,8 +157,6 @@ class CRM_Financial_BAO_Order {
   /**
    * Free-form metadata to save against the contribution once it is created,
    * to be consumed later when the order/payment completes.
-   *
-   * @var array|null
    */
   protected ?array $orderCompletionMetadata = NULL;
 
@@ -285,8 +275,6 @@ class CRM_Financial_BAO_Order {
    * the raw form when it comes to forwards / backwards calculations.
    *
    * When there is a single line item the order total may be overriden.
-   *
-   * @var float|null
    */
   protected ?float $overrideTotalAmountTaxExclusive = NULL;
 
@@ -669,10 +657,6 @@ class CRM_Financial_BAO_Order {
    * Get the metadata for the given field.
    *
    * @internal use in tested core code only.
-   *
-   * @param int $id
-   *
-   * @return array
    */
   public function getPriceFieldSpec(int $id) :array {
     return $this->getPriceFieldsMetadata()[$id] ?? $this->getPriceFieldMetadata($id);
@@ -682,10 +666,6 @@ class CRM_Financial_BAO_Order {
    * Get the metadata for the given field value.
    *
    * @internal use in tested core code only.
-   *
-   * @param int $id
-   *
-   * @return array
    */
   public function getPriceFieldValueSpec(int $id) :array {
     if (!isset($this->priceFieldValueMetadata[$id])) {
@@ -696,10 +676,6 @@ class CRM_Financial_BAO_Order {
 
   /**
    * Get the default values for line items using this price field value id.
-   *
-   * @param int $id
-   *
-   * @return array
    */
   public function getPriceFieldValueDefaults(int $id): array {
     $valueDefaults = array_intersect_key($this->getPriceFieldValueSpec($id), array_fill_keys([
@@ -745,10 +721,6 @@ class CRM_Financial_BAO_Order {
    * Currently there are couple of unit tests that mix & match & rather than
    * updating the tests to avoid notices when orders are loaded for receipting,
    * the migration to this new method is starting....
-   *
-   * @param int $id
-   *
-   * @return array
    */
   public function getPriceFieldMetadata(int $id): array {
     return CRM_Price_BAO_PriceField::getPriceField($id);
@@ -965,11 +937,6 @@ class CRM_Financial_BAO_Order {
     return $this->lineItems;
   }
 
-  /**
-   * @param array $lineItem
-   *
-   * @return array
-   */
   private function stripIdentifier(array $lineItem): array {
     unset($lineItem['identifier']);
     return $lineItem;
@@ -1361,11 +1328,6 @@ class CRM_Financial_BAO_Order {
     return $this->calculateAmountLevel($this->getLineItemsForIdentifier($identifier));
   }
 
-  /**
-   * @param array $lineItems
-   *
-   * @return string
-   */
   private function calculateAmountLevel(array $lineItems): string {
     $amount_level = [];
     $totalParticipant = 0;
@@ -1405,10 +1367,6 @@ class CRM_Financial_BAO_Order {
 
   /**
    * Get the tax rate for the given financial type.
-   *
-   * @param int $financialTypeID
-   *
-   * @return float
    */
   public function getTaxRate(int $financialTypeID): float {
     return (float) (CRM_Core_PseudoConstant::getTaxRates()[$financialTypeID] ?? 0);
@@ -1583,10 +1541,6 @@ class CRM_Financial_BAO_Order {
    * Fills in additional data for the membership line.
    *
    * The minimum requirement is the membership_type_id and that priceSetID is set.
-   *
-   * @param array $lineItem
-   *
-   * @return array
    */
   protected function fillMembershipLine(array $lineItem): array {
     $fields = $this->getPriceFieldsMetadata();
@@ -1614,11 +1568,6 @@ class CRM_Financial_BAO_Order {
 
   /**
    * Add total_amount and tax_amount to the line from the override total.
-   *
-   * @param int $financialTypeID
-   * @param array $lineItem
-   *
-   * @return void
    */
   protected function addTotalsToLineBasedOnOverrideTotal(int $financialTypeID, array &$lineItem): void {
     $lineItem['tax_rate'] = $taxRate = $this->getTaxRate($financialTypeID);
@@ -1744,9 +1693,6 @@ class CRM_Financial_BAO_Order {
   /**
    * Get the default price set id for the given component.
    *
-   * @param string $component
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   protected function getDefaultPriceSetForComponent(string $component): int {
@@ -1784,10 +1730,6 @@ class CRM_Financial_BAO_Order {
    *
    * This descriptor is used in message templates. It could conceivably
    * by used elsewhere but if so determination would likely move to the api.
-   *
-   * @param array $lineItem
-   *
-   * @return string
    */
   private function getLineItemTitle(array $lineItem): string {
     // Title is used in output for workflow templates.
@@ -2092,9 +2034,6 @@ class CRM_Financial_BAO_Order {
    * entity-defining fields (entity_id/entity_id.*, to create or target an
    * existing record) may be on any line in the group.
    *
-   * @param array $lineItems
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   private function saveLineItemEntity(array $lineItems): int {
@@ -2179,11 +2118,6 @@ class CRM_Financial_BAO_Order {
     return $this->existingContributionID;
   }
 
-  /**
-   * @param int|null $existingContributionID
-   *
-   * @return void
-   */
   public function setExistingContributionID(?int $existingContributionID): void {
     $this->existingContributionID = $existingContributionID;
   }
@@ -2195,11 +2129,6 @@ class CRM_Financial_BAO_Order {
     return $this->existingContributionRecurID;
   }
 
-  /**
-   * @param int|null $existingContributionRecurID
-   *
-   * @return void
-   */
   public function setExistingContributionRecurID(?int $existingContributionRecurID): void {
     $this->existingContributionRecurID = $existingContributionRecurID;
     // Also set the value on the Contribution
@@ -2208,10 +2137,6 @@ class CRM_Financial_BAO_Order {
 
   /**
    * Get the relevant line item.
-   *
-   * @param int $priceFieldID
-   *
-   * @return array
    *
    * @todo: Copied from CRM_Price_BAO_PriceSet so we can refactor/simplify/remove
    */
@@ -2280,12 +2205,6 @@ class CRM_Financial_BAO_Order {
 
   /**
    * Function to set tax_amount and tax_rate in LineItem.
-   *
-   * @param array $priceField
-   * @param array $lineItem
-   * @param int $optionValueId
-   *
-   * @return array
    *
    * @todo: Copied from CRM_Price_BAO_PriceSet so we can refactor/simplify/remove
    */

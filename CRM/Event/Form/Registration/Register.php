@@ -585,10 +585,6 @@ class CRM_Event_Form_Registration_Register extends CRM_Event_Form_Registration {
    * Check if profiles are complete when event registration occurs(CRM-9587).
    *
    *  - check that either an email or firstname+lastname is included.
-   *
-   * @param array $fields
-   *
-   * @return array
    */
   public static function checkProfileComplete(array $fields): array {
     $errors = [];

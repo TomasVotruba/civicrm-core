@@ -41,8 +41,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
    * Added/changed/removed classification of the submitted line items against the
    * contribution's current line items, for the changeFeeSelections() path - see
    * classifyLineItemChanges(). Calculated once, in the constructor.
-   *
-   * @var array
    */
   private array $lineItemChanges;
 
@@ -51,8 +49,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
   /**
    * Sum of existing financial item amounts, keyed by line item (entity) ID -
    * see checkFinancialItemTotalAmountByLineItemID().
-   *
-   * @var array
    */
   private array $financialItemTotalsByLineItemID = [];
 
@@ -95,9 +91,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
   }
 
   /**
-   * @param array $params
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function updateFinancialRecordsOnContributionUpdate(array $params): array {
@@ -423,10 +416,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
     $this->createFinancialItem($itemParams, $trxnID);
   }
 
-  /**
-   * @param int $financialTypeID
-   * @return int|null
-   */
   private function getSalesTaxFinancialAccount(int $financialTypeID): ?int {
     return CRM_Financial_BAO_FinancialAccount::getSalesTaxFinancialAccount($financialTypeID);
   }
@@ -447,11 +436,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
     }
   }
 
-  /**
-   * @param array $params
-   *
-   * @return int
-   */
   private function createFinancialTrxn(array $params): int {
     $trxn = CRM_Core_BAO_FinancialTrxn::writeRecord($params);
     CRM_Financial_DAO_EntityFinancialTrxn::writeRecord([
@@ -471,11 +455,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
       ->get('always_post_to_accounts_receivable') && $this->isCompletedTransaction();
   }
 
-  /**
-   * @param int $financialTypeID
-   *
-   * @return int|null
-   */
   private function getAccountsReceivableAccount(int $financialTypeID): ?int {
     return CRM_Financial_BAO_FinancialAccount::getFinancialAccountForFinancialTypeByRelationship($financialTypeID, 'Accounts Receivable Account is');
   }
@@ -577,8 +556,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
   }
 
   /**
-   * @param int $financialTypeID
-   * @return int
    * @throws CRM_Core_Exception
    */
   private function getRevenueAccountForType(int $financialTypeID): int {
@@ -800,8 +777,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
    * (ie stored on the original contribution) we care whether the value was input
    * into the function. (In practice many historical uses could probably be
    * replaces with $this->updatedContribution->)
-   * @param string $string
-   * @return mixed
    */
   private function getInputValue(string $string): mixed {
     return $this->inputValues[$string] ?? NULL;
@@ -1295,10 +1270,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
 
   /**
    * Get the amount from the original line item.
-   *
-   * @param int|null $lineItemID
-   * @param string $name
-   * @return float
    */
   private function getOriginalLineItemAmount(?int $lineItemID, string $name): float {
     if (!$lineItemID) {
@@ -1379,9 +1350,6 @@ class CRM_Contribute_BAO_FinancialProcessor {
   }
 
   /**
-   * @param array $newLineItem
-   * @param bool $isTax
-   * @return bool
    * @throws CRM_Core_Exception
    */
   public function isReversalRequired(array $newLineItem, bool $isTax): bool {

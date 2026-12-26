@@ -142,12 +142,6 @@ class SettingsBagTest extends \CiviUnitTestCase {
     $this->assertNull($this->makeDsnBag('', 'civicrm')->get('civicrm_db_dsn'));
   }
 
-  /**
-   * @param string $password
-   * @param string $database
-   * @param string $username
-   * @return \Civi\Core\SettingsBag
-   */
   private function makeDsnBag(string $password, string $database, string $username = 'civicrm'): SettingsBag {
     $bag = new SettingsBag(0, NULL);
     $bag->loadDefaults([

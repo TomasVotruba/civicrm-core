@@ -150,11 +150,6 @@ class CRM_Core_BAO_MessageTemplateTest extends CiviUnitTestCase {
 
   /**
    * Filter allTemplates to get the subset for the locales required.
-   *
-   * @param array $allTemplates
-   * @param array $locales
-   *
-   * @return array
    */
   public static function getLocaleTemplates(array $allTemplates, array $locales): array {
     return CRM_Utils_Array::subset($allTemplates, $locales);
@@ -163,11 +158,6 @@ class CRM_Core_BAO_MessageTemplateTest extends CiviUnitTestCase {
   /**
    * Create a default, active message template for a given workflow.
    *
-   * @param string $workflowName
-   * @param string $subject
-   * @param string $html
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   private function createMessageTemplateForTest(string $workflowName, string $subject, string $html): int {
@@ -1713,11 +1703,6 @@ primary_phone:123-456
   /**
    * Get the expected rendered string.
    *
-   * @param int $id
-   * @param array $tokenData
-   * @param string $actualOutput
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   protected function getExpectedContactOutput(int $id, array $tokenData, string $actualOutput): string {
@@ -1812,11 +1797,6 @@ contact_id:' . $tokenData['contact_id'] . '
   /**
    * Get the expected rendered string.
    *
-   * @param int $id
-   * @param array $tokenData
-   * @param string $actualOutput
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   protected function getExpectedContactOutputNewStyle(int $id, array $tokenData, string $actualOutput): string {

@@ -668,13 +668,6 @@ London,',
   /**
    * Get prepared form object.
    *
-   * @param array $eventParams
-   * @param array $submittedValues
-   * @param bool $isQuickConfig
-   * @param string $mode
-   *
-   * @return \Civi\Test\FormWrappers\EventFormParticipant
-   *
    * @noinspection PhpDocMissingThrowsInspection
    * @noinspection PhpUnhandledExceptionInspection
    */
@@ -707,13 +700,6 @@ London,',
 
   /**
    * Submit the participant form.
-   *
-   * @param array $eventParams
-   * @param array $submittedValues
-   * @param bool $isQuickConfig
-   * @param string $mode
-   *
-   * @return \Civi\Test\FormWrappers\EventFormParticipant
    */
   protected function submitForm(array $eventParams = [], array $submittedValues = [], bool $isQuickConfig = FALSE, string $mode = ''): EventFormParticipant {
     $form = $this->getForm($eventParams, $submittedValues, $isQuickConfig, $mode);
@@ -782,10 +768,6 @@ London,',
 
   /**
    * Get params for submit function.
-   *
-   * @param int $paymentProcessorID
-   *
-   * @return array
    */
   private function getSubmitParamsForCreditCardPayment(int $paymentProcessorID): array {
     $billingLocationTypeID = $this->getLocationTypeID('Billing');
@@ -1029,10 +1011,6 @@ London,',
 
   /**
    * Get the parameters for recording a contribution.
-   *
-   * @param string $participantStatus
-   *
-   * @return array
    */
   protected function getRecordContributionParams(string $participantStatus): array {
     return [

@@ -1336,11 +1336,6 @@ class CRM_Utils_System_WordPress extends CRM_Utils_System_Base {
 
   /**
    * Output JSON response to the client
-   *
-   * @param array $response
-   * @param int $httpResponseCode
-   *
-   * @return void
    */
   public static function sendJSONResponse(array $response, int $httpResponseCode): void {
     wp_send_json($response, $httpResponseCode, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

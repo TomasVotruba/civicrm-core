@@ -863,11 +863,6 @@ class CRM_Event_Form_Registration_Confirm extends CRM_Event_Form_Registration {
   /**
    * Process the payment.
    *
-   * @param \CRM_Core_Payment $payment
-   * @param array $value
-   *
-   * @return array
-   *
    * @throws \Civi\Payment\Exception\PaymentProcessorException
    */
   private function processPayment(\CRM_Core_Payment $payment, array $value): array {
@@ -1098,9 +1093,6 @@ class CRM_Event_Form_Registration_Confirm extends CRM_Event_Form_Registration {
   }
 
   /**
-   * @param array $contacts
-   *
-   * @return \CRM_Contribute_BAO_Contribution
    * @throws \CRM_Core_Exception
    */
   private function saveOrder(array $contacts): CRM_Contribute_BAO_Contribution {

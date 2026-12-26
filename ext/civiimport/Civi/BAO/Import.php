@@ -180,9 +180,6 @@ class Import extends CRM_Core_DAO {
    *
    * This gets the fields based on a `SHOW COLUMNS` result.
    *
-   * @param string $tableName
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public static function getFieldsForTable(string $tableName): array {
@@ -236,11 +233,6 @@ class Import extends CRM_Core_DAO {
    * Get all the fields available for the import table.
    *
    * This gets the fields based on a `SHOW COLUMNS` result.
-   *
-   * @param int $userJobID
-   * @param bool $checkPermissions
-   *
-   * @return array
    *
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException

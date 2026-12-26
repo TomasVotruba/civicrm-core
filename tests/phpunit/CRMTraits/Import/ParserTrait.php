@@ -117,11 +117,6 @@ trait CRMTraits_Import_ParserTrait {
     }
   }
 
-  /**
-   * @param array $mappings
-   *
-   * @return array
-   */
   protected function getMapperFromFieldMappings(array $mappings): array {
     $mapper = [];
     foreach ($mappings as $mapping) {
@@ -210,12 +205,6 @@ trait CRMTraits_Import_ParserTrait {
 
   /**
    * Update saved userJob metadata - as the angular screen would do.
-   *
-   * @param array $mappings
-   * @param string $contactType
-   * @param array|null $dedupeRules
-   *
-   * @return void
    */
   public function updateJobMetadata(array $mappings, string $contactType, ?array $dedupeRules = NULL): void {
     try {

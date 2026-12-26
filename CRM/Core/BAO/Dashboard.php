@@ -93,11 +93,6 @@ class CRM_Core_BAO_Dashboard extends CRM_Core_DAO_Dashboard {
 
   /**
    * Enforce permission restrictions on Dashboards.
-   *
-   * @param string|null $entityName
-   * @param int|null $userId
-   * @param array $conditions
-   * @return array
    */
   public function addSelectWhereClause(?string $entityName = NULL, ?int $userId = NULL, array $conditions = []): array {
     $dao = CRM_Core_DAO::executeQuery("SELECT id, permission, permission_operator FROM civicrm_dashboard");

@@ -33,10 +33,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Create a custom group.
-   *
-   * @param array $params
-   *
-   * @return int
    */
   public function createCustomGroup(array $params = []): int {
     $params = array_merge([
@@ -73,10 +69,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Get the table_name for the specified custom group.
-   *
-   * @param string $identifier
-   *
-   * @return string
    */
   public function getCustomGroupTable(string $identifier = 'Custom Group'): string {
     return CRM_Core_BAO_CustomGroup::getGroup(['id' => $this->ids['CustomGroup'][$identifier]])['table_name'];
@@ -159,11 +151,6 @@ trait CRMTraits_Custom_CustomDataTrait {
     }
   }
 
-  /**
-   * @param array $fieldParams
-   *
-   * @return array
-   */
   public function createCustomFieldsOfAllTypes(array $fieldParams = []): array {
     $customGroupID = $this->ids['CustomGroup']['Custom Group'];
     $ids = [];
@@ -191,11 +178,6 @@ trait CRMTraits_Custom_CustomDataTrait {
    * e.g returns 'custom_5' where 5 is the id of the field using the key.
    *
    * Generally keys map to data types.
-   *
-   * @param string $key
-   * @param int $version
-   *
-   * @return string
    */
   protected function getCustomFieldName(string $key = 'text', int $version = 3): string {
     if ($version === 4) {
@@ -207,10 +189,6 @@ trait CRMTraits_Custom_CustomDataTrait {
   /**
    * Add another option to the custom field.
    *
-   * @param string $key
-   * @param array $values
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   protected function addOptionToCustomField(string $key, array $values): int {
@@ -231,10 +209,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Get the option group id of the created field.
-   *
-   * @param string $key
-   *
-   * @return int
    */
   protected function getCustomFieldOptionGroupID(string $key): int {
     return CRM_Core_BAO_CustomField::getField($this->getCustomFieldID($key))['option_group_id'];
@@ -242,10 +216,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Get the option group name of the created field.
-   *
-   * @param string $key
-   *
-   * @return string
    */
   protected function getOptionGroupName(string $key): string {
     return CustomField::get(FALSE)
@@ -419,10 +389,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Create a custom field of type date.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   protected function createDateCustomField(array $params): array {
     return $this->createCustomFieldOfType('Date', 'default', $params);
@@ -430,10 +396,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Create a custom field of type checkbox with string values.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   protected function createStringCheckboxCustomField(array $params): array {
     return $this->createCustomFieldOfType('String', 'CheckBox', $params);
@@ -441,10 +403,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Create a custom field of type radio with integer values.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   protected function createIntegerRadioCustomField(array $params): array {
     return $this->createCustomFieldOfType('Int', 'Radio', $params);
@@ -452,10 +410,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Create a custom field of type select with float values.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   protected function createFloatSelectCustomField(array $params): array {
     return $this->createCustomFieldOfType('Float', 'Select', $params);
@@ -463,10 +417,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Create a custom field of type money.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   protected function createMoneyTextCustomField(array $params): array {
     return $this->createCustomFieldOfType('Money', 'default', $params);
@@ -474,11 +424,6 @@ trait CRMTraits_Custom_CustomDataTrait {
 
   /**
    * Get default field values for the type of field.
-   *
-   * @param string $dataType
-   * @param string $htmlType
-   *
-   * @return array
    */
   public function getFieldsValuesByType(string $dataType, string $htmlType = 'default'): array {
     $values = $this->getAvailableFieldCombinations()[$dataType];

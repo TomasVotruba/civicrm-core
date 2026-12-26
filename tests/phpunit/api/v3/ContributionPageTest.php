@@ -630,11 +630,6 @@ class api_v3_ContributionPageTest extends CiviUnitTestCase {
 
   /**
    * Get params to use for a page a membership and contribution items
-   *
-   * @param bool $isCardPayment
-   * @param string $membershipType
-   *
-   * @return array
    */
   private function getSubmitParamsContributionPlusMembership(bool $isCardPayment = FALSE, string $membershipType = 'general'): array {
     $params = [
@@ -651,11 +646,6 @@ class api_v3_ContributionPageTest extends CiviUnitTestCase {
 
   /**
    * Get submit params for the membership line only.
-   *
-   * @param bool $isCardPayment
-   * @param string $membershipType
-   *
-   * @return array
    */
   protected function getSubmitParamsMembership(bool $isCardPayment = FALSE, string $membershipType = 'general'): array {
     return [
@@ -667,10 +657,6 @@ class api_v3_ContributionPageTest extends CiviUnitTestCase {
 
   /**
    * Get suitable values for submitting the contribution form with a billing block.
-   *
-   * @param string $processorIdentifier
-   *
-   * @return array
    */
   protected function getBillingSubmitValues(string $processorIdentifier = 'dummy'): array {
     return [

@@ -19,10 +19,6 @@ class CRM_Campaign_Form_CampaignTest extends CiviUnitTestCase {
 
   /**
    * Set up a correct array of form values.
-   *
-   * @param string $thousandSeparator
-   *
-   * @return array
    */
   private function getCorrectFormFields(string $thousandSeparator): array {
     return [

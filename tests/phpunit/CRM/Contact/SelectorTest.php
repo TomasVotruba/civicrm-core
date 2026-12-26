@@ -924,10 +924,6 @@ AND ( 1 ) AND (contact_a.is_deleted = 0)',
 
   /**
    * Strangle strings into a more matchable format.
-   *
-   * @param string $string
-   *
-   * @return string
    */
   public function strWrangle(string $string): string {
     return trim(str_replace('  ', ' ', $string));

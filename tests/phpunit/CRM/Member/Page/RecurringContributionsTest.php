@@ -117,10 +117,6 @@ class CRM_Member_Page_RecurringContributionsTest extends CiviUnitTestCase {
 
   /**
    * Create a recurring contribution linked to the membership by a membership payment record only.
-   *
-   * @param int $membershipID
-   *
-   * @return int
    */
   private function createLegacyRecurringContribution(int $membershipID): int {
     $contactID = $this->ids['Contact']['member'];
@@ -148,10 +144,6 @@ class CRM_Member_Page_RecurringContributionsTest extends CiviUnitTestCase {
 
   /**
    * Run the page and return the recurring contribution rows it assigns.
-   *
-   * @param int $membershipID
-   *
-   * @return array
    */
   private function getRecurRows(int $membershipID): array {
     \Civi::cache('long')->delete('siteHasMembershipPaymentRecordsNotReflectedInLineItems');

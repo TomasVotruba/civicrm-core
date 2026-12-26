@@ -242,9 +242,6 @@ class CRM_Event_Form_ManageEvent_LocationTest extends CiviUnitTestCase {
   }
 
   /**
-   * @param int $eventID
-   *
-   * @return \Civi\Api4\Generic\Result
    * @throws \CRM_Core_Exception
    */
   protected function assertCorrectEmails(int $eventID): Result {

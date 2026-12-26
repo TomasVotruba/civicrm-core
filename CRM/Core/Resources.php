@@ -471,9 +471,6 @@ class CRM_Core_Resources implements CRM_Core_Resources_CollectionAdderInterface 
 
   /**
    * Gets links to "Quick Add" forms, for use in Autocomplete widgets
-   *
-   * @param int|null $cid
-   * @return array
    */
   private static function getQuickAddForms(?int $cid): array {
     $forms = [];

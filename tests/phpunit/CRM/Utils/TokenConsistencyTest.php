@@ -530,10 +530,6 @@ Czech Republic
    *
    * The checksum is included because the logged-in user is not the recurring
    * contribution's contact.
-   *
-   * @param string $path
-   *
-   * @return string
    */
   protected function getExpectedSubscriptionUrl(string $path): string {
     $checksum = CRM_Contact_BAO_Contact_Utils::generateChecksum($this->getContactID(), NULL, 'inf');
@@ -1194,11 +1190,6 @@ United States', $tokenProcessor->getRow(0)->render('message'));
     ];
   }
 
-  /**
-   * @param array $tokens
-   *
-   * @return string
-   */
   protected function getTokenString(array $tokens): string {
     $html = '';
     foreach ($tokens as $token) {
@@ -1294,11 +1285,6 @@ Attendees will need to install the [TeleFoo](http://telefoo.example.com) app.';
     $this->assertEquals($expected, $rendered);
   }
 
-  /**
-   * @param array $override
-   *
-   * @return \Civi\Token\TokenProcessor
-   */
   protected function getTokenProcessor(array $override = []): TokenProcessor {
     return new TokenProcessor(\Civi::dispatcher(), array_merge([
       'controller' => __CLASS__,

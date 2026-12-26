@@ -109,10 +109,6 @@ class CRM_Logging_SchemaTest extends CiviUnitTestCase {
 
   /**
    * Alter log spec to not log civicrm_timezone
-   *
-   * @param array $logTableSpec
-   *
-   * @return void
    */
   public function hookNoTimezoneLog(array &$logTableSpec): void {
     unset($logTableSpec['civicrm_timezone']);
@@ -120,10 +116,6 @@ class CRM_Logging_SchemaTest extends CiviUnitTestCase {
 
   /**
    * Alter log spec to not log civicrm_timzone
-   *
-   * @param array $logTableSpec
-   *
-   * @return void
    */
   public function hookMadeUpTable(array &$logTableSpec): void {
     $logTableSpec['civicrm_fantasy'] = [];

@@ -779,10 +779,6 @@ class CRM_Contact_Import_Parser_Contact extends CRM_Import_Parser {
   /**
    * Get the relevant label for the relationship.
    *
-   * @param int $id
-   * @param string $direction
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   protected function getRelationshipLabel(int $id, string $direction): string {
@@ -1040,11 +1036,6 @@ class CRM_Contact_Import_Parser_Contact extends CRM_Import_Parser {
   /**
    * Lookup the contact's contact ID.
    *
-   * @param array $params
-   * @param bool $isMainContact
-   *
-   * @return int|null
-   *
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */
@@ -1086,10 +1077,6 @@ class CRM_Contact_Import_Parser_Contact extends CRM_Import_Parser {
   }
 
   /**
-   * @param array $params
-   * @param bool $isMainContact
-   *
-   * @return int|null
    * @throws \CRM_Core_Exception
    */
   protected function processContact(array $params, bool $isMainContact): ?int {
@@ -1154,9 +1141,6 @@ class CRM_Contact_Import_Parser_Contact extends CRM_Import_Parser {
   }
 
   /**
-   * @param array $params
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private function fillStateProvince(array &$params): array {
@@ -1339,10 +1323,6 @@ class CRM_Contact_Import_Parser_Contact extends CRM_Import_Parser {
 
   /**
    * Get the dedupe rule name.
-   *
-   * @param int $id
-   *
-   * @return string
    *
    * @throws \CRM_Core_Exception
    */

@@ -161,9 +161,6 @@ class OrderCompleteSubscriber extends AutoService {
   /**
    * Get memberships related to the contribution.
    *
-   * @param int $contributionID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private static function getRelatedMemberships(int $contributionID): array {

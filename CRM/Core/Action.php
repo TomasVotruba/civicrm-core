@@ -512,10 +512,6 @@ class CRM_Core_Action {
     return $mask;
   }
 
-  /**
-   * @param int $mask
-   * @return string|null
-   */
   public static function getLabel(int $mask): ?string {
     return self::getInfo()[$mask]['label'] ?? NULL;
   }
@@ -538,10 +534,6 @@ class CRM_Core_Action {
 
   /**
    * Builds a title based on action and entity title, e.g. "Update Contact"
-   *
-   * @param int $action
-   * @param string $entityTitle
-   * @return string|null
    */
   public static function getTitle(int $action, string $entityTitle): ?string {
     switch ($action) {

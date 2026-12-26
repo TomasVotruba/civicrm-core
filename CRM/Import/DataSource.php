@@ -57,11 +57,6 @@ abstract class CRM_Import_DataSource implements DataSourceInterface {
     return $this;
   }
 
-  /**
-   * @param int $offset
-   *
-   * @return CRM_Import_DataSource
-   */
   public function setOffset(int $offset): CRM_Import_DataSource {
     $this->offset = $offset;
     $this->flushQueryResults();
@@ -108,21 +103,11 @@ abstract class CRM_Import_DataSource implements DataSourceInterface {
     return $this->selectFields;
   }
 
-  /**
-   * @param array $selectFields
-   *
-   * @return CRM_Import_DataSource
-   */
   public function setSelectFields(array $selectFields): CRM_Import_DataSource {
     $this->selectFields = $selectFields;
     return $this;
   }
 
-  /**
-   * @param array $fields
-   *
-   * @return CRM_Import_DataSource
-   */
   public function setAggregateFields(array $fields): CRM_Import_DataSource {
     $this->aggregateFields = $fields;
     return $this;
@@ -217,10 +202,6 @@ abstract class CRM_Import_DataSource implements DataSourceInterface {
    * Get row count.
    *
    * The array has all values.
-   *
-   * @param array $statuses
-   *
-   * @return int
    *
    * @throws \CRM_Core_Exception
    */

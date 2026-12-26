@@ -87,9 +87,6 @@ class CRM_Mailing_Tokens extends CRM_Core_EntityTokens {
   /**
    * Prefetch tokens.
    *
-   * @param \Civi\Token\Event\TokenValueEvent $e
-   *
-   * @return array|null
    * @throws \Exception
    */
   public function prefetch(TokenValueEvent $e): ?array {

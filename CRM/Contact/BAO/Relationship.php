@@ -2063,10 +2063,6 @@ AND cc.sort_name LIKE '%$name%'";
    * Is this a current employer relationship type.
    *
    * @todo - this could use cached pseudoconstant lookups.
-   *
-   * @param int $existingTypeID
-   *
-   * @return bool
    */
   private static function isRelationshipTypeCurrentEmployer(int $existingTypeID): bool {
     $isCurrentEmployerRelationshipType = CRM_Core_DAO::getFieldValue('CRM_Contact_DAO_RelationshipType', $existingTypeID, 'name_b_a') === 'Employer of';

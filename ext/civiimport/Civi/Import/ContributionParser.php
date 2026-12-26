@@ -458,11 +458,7 @@ class ContributionParser extends ImportParser {
   /**
    * Lookup pre-existing contribution ID.
    *
-   * @param array $params
-   *
    * @throws \CRM_Core_Exception
-   *
-   * @return array
    */
   private function lookupContribution(array $params): array {
     $where = [];
@@ -502,11 +498,6 @@ class ContributionParser extends ImportParser {
 
   /**
    * Process pledge payments.
-   *
-   * @param int $contributionID
-   * @param array $formatted
-   *
-   * @return bool
    */
   private function processPledgePayments(int $contributionID, array $formatted): bool {
     if (!empty($formatted['pledge_payment_id']) && !empty($formatted['pledge_id'])) {
@@ -582,12 +573,6 @@ class ContributionParser extends ImportParser {
    * The input looks something like ['street_address', 1]
    * and would be mapped to ['name' => 'street_address', 'location_type_id' =>
    * 1]
-   *
-   * @param array $fieldMapping
-   * @param int $mappingID
-   * @param int $columnNumber
-   *
-   * @return array
    */
   public function getMappingFieldFromMapperInput(array $fieldMapping, int $mappingID, int $columnNumber): array {
     return [

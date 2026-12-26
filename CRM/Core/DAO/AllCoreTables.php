@@ -234,10 +234,6 @@ class CRM_Core_DAO_AllCoreTables {
    * Eg. Activity returns activity
    *     UFGroup returns uf_group
    *     OptionValue returns option_value
-   *
-   * @param string $name
-   *
-   * @return string
    */
   public static function convertEntityNameToLower(string $name): string {
     if ($name === strtolower($name)) {
@@ -466,11 +462,6 @@ class CRM_Core_DAO_AllCoreTables {
     }
   }
 
-  /**
-   * @param string $property
-   *
-   * @return array
-   */
   public static function getClassesByProperty(string $property): array {
     return array_column(self::getEntities(), $property, 'name');
   }

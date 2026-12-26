@@ -724,9 +724,6 @@ WHERE ($subtypeClause)";
 
   /**
    * Get contact type by name
-   *
-   * @param string $name
-   * @return array|null
    */
   public static function getContactType(string $name): ?array {
     return self::getAllContactTypes()[$name] ?? NULL;
@@ -739,8 +736,6 @@ WHERE ($subtypeClause)";
    *
    * @internal
    * @see schema/Contact/Individual.entityType.php
-   * @param string $contactType
-   * @return array
    */
   public static function getFacadeInfo(string $contactType): array {
     $contactTypeInfo = self::getContactType($contactType);

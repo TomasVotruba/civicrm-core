@@ -2250,10 +2250,6 @@ class CRM_Export_BAO_ExportTest extends CiviUnitTestCase {
 
   /**
    * Get the header definition for exports.
-   *
-   * @param bool $isContactExport
-   *
-   * @return array
    */
   protected static function getBasicHeaderDefinition(bool $isContactExport): array {
     $headers = [

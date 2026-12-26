@@ -534,10 +534,6 @@ class CRM_Financial_BAO_Payment {
    *   and then assign apply that ratio to each line item.
    * - if overrides have been passed in we use those amounts instead.
    *
-   * @param array $params
-   * @param array $contribution
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected static function getPayableItems(array $params, array $contribution): array {
@@ -740,13 +736,6 @@ class CRM_Financial_BAO_Payment {
    * However, I think we want to add it in 5.20 as there is a risk of users experiencing an error
    * if there is incorrect data & we need time to ensure that what I hit was not a 'thing.
    * (it might be the demo site data is a bit flawed & that was the issue).
-   *
-   * @param array $lineItem
-   * @param string $trxn_date
-   * @param int $contactID
-   * @param string $currency
-   *
-   * @return array
    *
    * @throws \CRM_Core_Exception
    */

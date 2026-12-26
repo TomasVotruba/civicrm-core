@@ -159,12 +159,6 @@ class CRM_CiviImport_Form_MapField extends CRM_Import_Form_MapField {
 
   /**
    * Add the saved mapping to the defaults.
-   *
-   * @param array $defaults
-   * @param array $fieldMapping
-   * @param int $rowNumber
-   *
-   * @return void
    */
   public function addMappingToDefaults(array &$defaults, array $fieldMapping, int $rowNumber): void {
     $fieldName = $fieldMapping['name'];
@@ -201,9 +195,6 @@ class CRM_CiviImport_Form_MapField extends CRM_Import_Form_MapField {
   }
 
   /**
-   * @param string $entity
-   * @param array $mapper
-   * @return array
    * @throws CRM_Core_Exception
    */
   public function getMissingContactFields(string $entity, array $mapper): array {
@@ -218,9 +209,6 @@ class CRM_CiviImport_Form_MapField extends CRM_Import_Form_MapField {
   }
 
   /**
-   * @param string $entity
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function validateRequiredContactFields(string $entity = 'Contact'): array {

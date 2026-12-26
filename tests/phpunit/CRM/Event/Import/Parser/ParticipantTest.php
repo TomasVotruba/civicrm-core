@@ -82,9 +82,6 @@ class CRM_Event_Import_Parser_ParticipantTest extends CiviUnitTestCase {
   /**
    * Get the import's datasource form.
    *
-   * @param array $submittedValues
-   *
-   * @return \Civi\Test\FormWrapper
    * @throws \CRM_Core_Exception
    */
   protected function getDataSourceForm(array $submittedValues): \Civi\Test\FormWrapper {
@@ -96,9 +93,6 @@ class CRM_Event_Import_Parser_ParticipantTest extends CiviUnitTestCase {
    *
    * Defaults to contribution - other classes should override.
    *
-   * @param array $submittedValues
-   *
-   * @return \Civi\Test\FormWrapper
    * @throws \CRM_Core_Exception
    */
   protected function getMapFieldForm(array $submittedValues): \Civi\Test\FormWrapper {
@@ -110,20 +104,12 @@ class CRM_Event_Import_Parser_ParticipantTest extends CiviUnitTestCase {
    *
    * Defaults to contribution - other classes should override.
    *
-   * @param array $submittedValues
-   *
-   * @return \Civi\Test\FormWrapper
    * @throws \CRM_Core_Exception
    */
   protected function getPreviewForm(array $submittedValues): \Civi\Test\FormWrapper {
     return $this->getTestForm('CRM_Event_Import_Form_Preview', $submittedValues, ['id' => $this->userJobID]);
   }
 
-  /**
-   * @param array $mappings
-   *
-   * @return array
-   */
   protected function getMapperFromFieldMappings(array $mappings): array {
     $mapper = [];
     foreach ($mappings as $mapping) {
@@ -428,9 +414,6 @@ class CRM_Event_Import_Parser_ParticipantTest extends CiviUnitTestCase {
   }
 
   /**
-   * @param array $submittedValues
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   protected function getUserJobID(array $submittedValues = []): int {

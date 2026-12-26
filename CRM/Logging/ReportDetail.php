@@ -520,12 +520,6 @@ class CRM_Logging_ReportDetail extends CRM_Report_Form {
    * activity then return the activity subject.
    * If it's the type of DAO that doesn't have such a thing, just echo back
    * what we were given.
-   *
-   * @param string $fkClassName
-   * @param string $field
-   * @param string|int $keyval
-   * @param string $fkColumnName
-   * @return string
    */
   private function convertForeignKeyValuesToLabels(string $fkClassName, string $field, string|int $keyval, string $fkColumnName = 'id'): string {
     if ($fkClassName::getLabelField()) {
@@ -538,10 +532,6 @@ class CRM_Logging_ReportDetail extends CRM_Report_Form {
 
   /**
    * Return a string with the label and value combined.
-   *
-   * @param string $labelValue
-   * @param int $keyval
-   * @return string
    */
   private function formatLabelAndIdForDisplay(string $labelValue, int $keyval): string {
     return empty($labelValue) ? (string) $keyval : "{$labelValue} (id: {$keyval})";

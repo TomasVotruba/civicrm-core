@@ -233,10 +233,6 @@ class CRM_Utils_Date {
    *
    * These are the formats that this class is able to convert into a standard format
    * provided it knows the input format. These are used when doing an import.
-   *
-   * @param bool $isShowTime
-   *
-   * @return array
    */
   public static function getAvailableInputFormats(bool $isShowTime): array {
     if ($isShowTime) {
@@ -499,10 +495,6 @@ class CRM_Utils_Date {
    * Format the field according to the site's preferred date format.
    *
    * This is likely to look something like December 31st, 2020.
-   *
-   * @param string $date
-   *
-   * @return string
    */
   public static function formatDateOnlyLong(string $date):string {
     return CRM_Utils_Date::customFormat($date, Civi::settings()->get('dateformatFull'));
@@ -585,12 +577,7 @@ class CRM_Utils_Date {
   /**
    * Validate input date against the input type.
    *
-   * @param string $inputValue
-   * @param int $dateType
-   *
    * @internal Function signature subject to change without notice.
-   *
-   * @return bool
    */
   protected static function validateDateInput(string $inputValue, int $dateType = self::DATE_yyyy_mm_dd): bool {
     // @todo - return these regex from the same function that returns the values in getAvailableInputFormats()
@@ -1788,9 +1775,6 @@ class CRM_Utils_Date {
    *
    * The IF() accounts for the possibility that the date has already passed, & so skips to next year.
    * The INTERVAL() functions correctly handle leap years.
-   *
-   * @param string $dateColumn
-   * @return string
    */
   public static function getAnniversarySql(string $dateColumn): string {
     return "IF(

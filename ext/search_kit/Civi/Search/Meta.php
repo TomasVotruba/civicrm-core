@@ -212,9 +212,6 @@ class Meta {
    * Determine whether a field (as resolved via SavedSearchInspectorTrait::getField())
    * refers to another entity, either because it *is* that entity's id field or
    * because it has an explicit FK.
-   *
-   * @param array $field
-   * @return array|null
    */
   private static function getFieldEntityReference(array $field): ?array {
     // An entity id counts as a FK

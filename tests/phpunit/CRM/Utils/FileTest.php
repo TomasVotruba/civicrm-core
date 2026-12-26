@@ -10,8 +10,6 @@ class CRM_Utils_FileTest extends CiviUnitTestCase {
 
   /**
    * Config directories a test has overridden, to restore.
-   *
-   * @var array
    */
   private array $originalConfigDirs = [];
 
@@ -425,11 +423,6 @@ class CRM_Utils_FileTest extends CiviUnitTestCase {
   }
 
   /**
-   * @param string $a_dir
-   * @param string $open_base_dirs
-   * @param string|null $input
-   * @param bool $expected
-   * @return string
    * @throws \ErrorException
    */
   public static function doIsDirWithOpenBasedir(string $a_dir, string $open_base_dirs, ?string $input, bool $expected): string {

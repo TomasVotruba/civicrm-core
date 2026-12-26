@@ -239,12 +239,6 @@ class FormDataModel {
 
   /**
    * Loads a field definition from the schema
-   *
-   * @param string|null $entityName
-   * @param string $fieldName
-   * @param string $action
-   * @param array $values
-   * @return array|NULL
    */
   public static function getField(?string $entityName, string $fieldName, string $action, array $values = []): ?array {
     if (!$entityName) {

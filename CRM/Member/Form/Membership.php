@@ -138,9 +138,6 @@ class CRM_Member_Form_Membership extends CRM_Member_Form {
   }
 
   /**
-   * @param int $contributionID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private function submitPayment(int $contributionID): array {

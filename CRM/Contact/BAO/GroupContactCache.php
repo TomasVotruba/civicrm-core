@@ -526,10 +526,6 @@ ORDER BY   gc.contact_id, g.children
   }
 
   /**
-   * @param array $savedSearch
-   * @param int $groupID
-   *
-   * @return string
    * @throws CRM_Core_Exception
    * @throws \Civi\API\Exception\NotImplementedException
    * @throws CRM_Core_Exception
@@ -573,10 +569,6 @@ ORDER BY   gc.contact_id, g.children
   /**
    * Get array of sql from a saved query object group.
    *
-   * @param array $savedSearch
-   * @param int $groupID
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   protected static function getQueryObjectSQL(array $savedSearch, int $groupID): string {
@@ -876,9 +868,6 @@ AND  civicrm_group_contact.group_id = $groupID ";
   /**
    * Get a lock, if available, for the given group.
    *
-   * @param int $groupID
-   *
-   * @return bool
    * @throws \CRM_Core_Exception
    */
   protected static function getGroupLock(int $groupID): bool {

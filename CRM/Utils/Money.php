@@ -125,8 +125,6 @@ class CRM_Utils_Money {
    * Wrapper around the Brick library to support currency codes which Brick doesn't support
    *
    * @internal
-   * @param string $currencyCode
-   * @return Brick\Money\Currency
    */
   public static function getCurrencyObject(string $currencyCode): Currency {
     try {
@@ -373,10 +371,6 @@ class CRM_Utils_Money {
 
   /**
    * Get the number of characters after the decimal point.
-   *
-   * @param string $amount
-   *
-   * @return int
    */
   protected static function getDecimalPlacesForAmount(string $amount): int {
     if (!str_contains($amount, '.')) {

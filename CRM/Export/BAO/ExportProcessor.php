@@ -1885,9 +1885,6 @@ class CRM_Export_BAO_ExportProcessor {
   /**
    * Replace contact greetings in merged contacts.
    *
-   * @param int $contactID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function replaceMergeTokens(int $contactID): array {

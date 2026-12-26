@@ -174,11 +174,6 @@ abstract class CRM_Import_Form_MapField extends CRM_Import_Forms {
   /**
    * Get the field mapped to the savable format.
    *
-   * @param array $fieldMapping
-   * @param int $mappingID
-   * @param int $columnNumber
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getMappedField(array $fieldMapping, int $mappingID, int $columnNumber): array {
@@ -409,10 +404,6 @@ abstract class CRM_Import_Form_MapField extends CRM_Import_Forms {
 
   /**
    * Get the 'best' mapping default from the column headers.
-   *
-   * @param string $columnHeader
-   *
-   * @return string
    */
   protected function guessMappingBasedOnColumns(string $columnHeader): string {
     $headerPatterns = $this->getHeaderPatterns();
@@ -516,13 +507,6 @@ abstract class CRM_Import_Form_MapField extends CRM_Import_Forms {
     return NULL;
   }
 
-  /**
-   * @param array $rule
-   * @param array $mapper
-   * @param array $contactIdentifierFields
-   *
-   * @return array
-   */
   protected function validateContactFields(array $rule, array $mapper, array $contactIdentifierFields): array {
     $mapperError = [];
     if (!$this->isUpdateExisting()) {
@@ -552,11 +536,6 @@ abstract class CRM_Import_Form_MapField extends CRM_Import_Forms {
     return $importKeys;
   }
 
-  /**
-   * @param array $mapper
-   *
-   * @return array
-   */
   protected static function getMappedFields(array $mapper): array {
     $mappedFields = [];
     foreach ($mapper as $field) {

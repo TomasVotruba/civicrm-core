@@ -54,9 +54,6 @@ class AfformPrefillEvent extends AfformBaseEvent {
 
   /**
    * Returns the field values for a record index.
-   *
-   * @param int $index
-   * @return array
    */
   public function getValues(int $index = 0): array {
     return $this->records[$index]['fields'] ?? [];

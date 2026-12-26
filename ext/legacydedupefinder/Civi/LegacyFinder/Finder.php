@@ -162,11 +162,6 @@ class Finder {
   /**
    * @internal this query is part of a refactoring process.
    *
-   * @param array $params
-   * @param array $tableQueries
-   * @param int $threshold
-   *
-   * @return string
    * @throws \Civi\Core\Exception\DBQueryException
    */
   private static function runTablesQuery(array $params, array $tableQueries, int $threshold): string {

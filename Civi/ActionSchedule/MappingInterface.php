@@ -38,8 +38,6 @@ interface MappingInterface extends SpecProviderInterface {
 
   /**
    * Name of the table belonging to the main entity e.g. `civicrm_activity`
-   * @param \CRM_Core_DAO_ActionSchedule $actionSchedule
-   * @return string
    */
   public function getEntityTable(\CRM_Core_DAO_ActionSchedule $actionSchedule): string;
 
@@ -117,9 +115,6 @@ interface MappingInterface extends SpecProviderInterface {
    * Note that `entity_value` is a serialized field, so will be passed as an array, even though
    * more than one value doesn't make sense in the context of embedding the ScheduledReminder form
    * on a page belonging to a single entity.
-   *
-   * @param array $entityValue
-   * @return bool
    */
   public function checkAccess(array $entityValue): bool;
 

@@ -156,9 +156,6 @@ final class Url implements \JsonSerializable {
 
   /**
    * Parse a logical URI.
-   *
-   * @param string $logicalUri
-   * @return void
    */
   protected function useUri(string $logicalUri): void {
     if ($logicalUri[0] === '/') {

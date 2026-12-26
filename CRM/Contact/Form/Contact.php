@@ -31,8 +31,6 @@ class CRM_Contact_Form_Contact extends CRM_Core_Form {
 
   /**
    * Is this the contact summary edit screen.
-   *
-   * @var bool
    */
   protected bool $isContactSummaryEdit = TRUE;
 
@@ -1624,13 +1622,6 @@ class CRM_Contact_Form_Contact extends CRM_Core_Form {
     }
   }
 
-  /**
-   * @param array $defaults
-   *
-   * @param string $name
-   *
-   * @return void
-   */
   private function setBlockDefaults(array &$defaults, string $name): void {
     if ($name === 'TagsAndGroups') {
       CRM_Contact_Form_Edit_TagsAndGroups::setDefaultValues($this, $defaults);

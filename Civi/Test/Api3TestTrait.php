@@ -217,13 +217,6 @@ trait Api3TestTrait {
    * when testing apiV3 functions). This will allow us to start setting the default api version
    * at the class level to 4, even for classes in the api test suite but explicitly marking those
    * that should remain at v3.
-   *
-   * @param string $entity
-   * @param string $action
-   * @param array $params
-   * @param int|array|null $checkAgainst
-   *
-   * @return array|int
    */
   public function callApiV3Success(string $entity, string $action, array $params = [], int|array|null $checkAgainst = NULL): array|int {
     $params['version'] = 3;
@@ -329,10 +322,6 @@ trait Api3TestTrait {
   /**
    * A stub for the API interface. This can be overriden by subclasses to change how the API is called.
    *
-   * @param string $entity
-   * @param string $action
-   * @param array $params
-   * @return mixed
    * @throws \CRM_Core_Exception
    */
   public function civicrm_api(string $entity, string $action, array $params = []): mixed {

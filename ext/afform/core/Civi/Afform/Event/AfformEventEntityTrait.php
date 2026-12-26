@@ -100,9 +100,6 @@ trait AfformEventEntityTrait {
 
   /**
    * Get the id(s) of an entity
-   *
-   * @param string|null $entityName
-   * @return array
    */
   public function getEntityIds(?string $entityName = NULL): array {
     $entityName = $entityName ?: $this->entityName;

@@ -942,10 +942,6 @@ class CRM_Batch_Form_Entry extends CRM_Core_Form {
    *
    * The row uses odd field names such as financial_type rather than financial
    * type id. We standardise at this point.
-   *
-   * @param array $row
-   *
-   * @return array
    */
   private function standardiseRow(array $row): array {
     foreach ($row as $fieldKey => $fieldValue) {
@@ -1028,10 +1024,6 @@ class CRM_Batch_Form_Entry extends CRM_Core_Form {
 
   /**
    * Get the custom value parameters from the current row.
-   *
-   * @param int $version
-   *
-   * @return array
    */
   private function getCurrentRowCustomParams(int $version = 3): array {
     $return = [];
@@ -1070,9 +1062,6 @@ class CRM_Batch_Form_Entry extends CRM_Core_Form {
    * use outside of core. This annotation / external support for properties
    * is only given where there is specific test cover.
    *
-   * @param string $fieldName
-   *
-   * @return mixed
    * @throws \CRM_Core_Exception
    */
   public function getBatchValue(string $fieldName): mixed {
@@ -1088,9 +1077,6 @@ class CRM_Batch_Form_Entry extends CRM_Core_Form {
   }
 
   /**
-   * @param \CRM_Financial_BAO_Order $order
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */

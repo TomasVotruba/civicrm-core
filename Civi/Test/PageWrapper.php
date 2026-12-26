@@ -13,22 +13,15 @@ namespace Civi\Test;
 
 class PageWrapper {
 
-  /**
-   * @var \CRM_Core_Page
-   */
   private \CRM_Core_Page $page;
 
   /**
    * Status messages set while the page ran.
-   *
-   * @var array
    */
   private array $statusMessages = [];
 
   /**
    * Variables assigned to the template while the page ran.
-   *
-   * @var array
    */
   private array $templateVariables = [];
 
@@ -77,9 +70,6 @@ class PageWrapper {
   /**
    * Get a variable assigned to the template.
    *
-   * @param string $name
-   *
-   * @return mixed
    * @throws \CRM_Core_Exception
    */
   public function getTemplateVariable(string $name): mixed {

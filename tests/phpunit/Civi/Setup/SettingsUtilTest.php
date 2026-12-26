@@ -99,13 +99,6 @@ class SettingsUtilTest extends \CiviUnitTestCase {
     return dirname(__DIR__, 4) . '/templates/CRM/common/civicrm.settings.php.template';
   }
 
-  /**
-   * @param string $username
-   * @param string $password
-   * @param string $database
-   * @param string $server
-   * @return \Civi\Setup\Model
-   */
   private function makeModel(string $username, string $password, string $database, string $server = 'db.example.org:3306'): Model {
     $db = [
       'server' => $server,

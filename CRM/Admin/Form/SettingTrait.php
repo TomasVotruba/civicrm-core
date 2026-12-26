@@ -464,11 +464,6 @@ HTML;
   }
 
   /**
-   * @param string $setting
-   * @param array $settingValue
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    */
   private static function getReorderedSettingData(string $setting, array $settingValue): array {
@@ -511,11 +506,6 @@ HTML;
 
   /**
    * Is the relevant weight of b higher than a.
-   *
-   * @param array $a
-   * @param array $b
-   *
-   * @return int
    */
   protected function isWeightHigher(array $a, array $b): int {
     $filter = $this->getSettingPageFilter();

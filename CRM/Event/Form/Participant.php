@@ -807,10 +807,6 @@ class CRM_Event_Form_Participant extends CRM_Contribute_Form_AbstractEditPayment
 
   /**
    * Get the relevant mapping for civicrm_custom_group.extends_entity_column_value.
-   *
-   * @param string $type
-   *
-   * @return int|null
    */
   private function getExtendsEntityColumnID(string $type): ?int {
     foreach (CRM_Core_BAO_CustomGroup::getExtendsEntityColumnIdOptions() as $item) {
@@ -825,11 +821,6 @@ class CRM_Event_Form_Participant extends CRM_Contribute_Form_AbstractEditPayment
   /**
    * Get status message
    *
-   * @param int $numberSent
-   * @param int $numberNotSent
-   * @param string $updateStatusMsg
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   protected function getStatusMsg(int $numberSent, int $numberNotSent, string $updateStatusMsg): string {
@@ -1106,9 +1097,6 @@ class CRM_Event_Form_Participant extends CRM_Contribute_Form_AbstractEditPayment
    *
    * This is used when there is no contribution involved.
    *
-   * @param int $contactID
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   protected function addParticipant(int $contactID): int {
@@ -1821,9 +1809,6 @@ class CRM_Event_Form_Participant extends CRM_Contribute_Form_AbstractEditPayment
   }
 
   /**
-   * @param int $contactID
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */

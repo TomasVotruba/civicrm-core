@@ -25,8 +25,6 @@ class CRM_Event_Form_Registration_ConfirmTest extends CiviUnitTestCase {
 
   /**
    * Parameters passed to the payment processor, captured by capturePaymentParameters().
-   *
-   * @var array
    */
   private array $paymentProcessorParams = [];
 
@@ -1545,11 +1543,6 @@ class CRM_Event_Form_Registration_ConfirmTest extends CiviUnitTestCase {
     return $form->addSubsequentForm('CRM_Event_Form_Registration_Confirm');
   }
 
-  /**
-   * @param int $paymentProcessorID
-   *
-   * @return array
-   */
   public function getCreditCardParameters(int $paymentProcessorID): array {
     $billingLocationTypeID = $this->getLocationTypeID('Billing');
     return [

@@ -513,11 +513,6 @@ class CRM_Contribute_BAO_ContributionSoft extends CRM_Contribute_DAO_Contributio
   }
 
   /**
-   * @param int|null $profileID
-   * @param int|null $honorId
-   * @param array $params
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    * @internal temporary function to retrieve template variables for honor profile.
    *

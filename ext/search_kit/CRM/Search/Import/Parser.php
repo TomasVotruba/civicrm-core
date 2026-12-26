@@ -180,9 +180,6 @@ class CRM_Search_Import_Parser extends CRM_Import_Parser {
   /**
    * Get the row from the table mapped to our parameters.
    *
-   * @param array $values
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function getMappedRow(array $values): array {

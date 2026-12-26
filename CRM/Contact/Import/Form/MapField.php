@@ -352,10 +352,6 @@ class CRM_Contact_Import_Form_MapField extends CRM_Import_Form_MapField {
    * Format custom field name.
    *
    * Combine group and field name to avoid conflict.
-   *
-   * @param array $fields
-   *
-   * @return array
    */
   public function formatCustomFieldName(array $fields): array {
     //CRM-2676, replacing the conflict for same custom field name from different custom group.
@@ -464,10 +460,6 @@ class CRM_Contact_Import_Form_MapField extends CRM_Import_Form_MapField {
    * Get an array of fields with TRUE or FALSE to reflect need for location type.
    *
    * e.g ['first_name' => FALSE, 'email' => TRUE, 'street_address' => TRUE']
-   *
-   * @param string $name
-   *
-   * @return bool
    */
   private function isLocationTypeRequired(string $name): bool {
     if (!isset(Civi::$statics[__CLASS__]['location_fields'])) {
@@ -507,10 +499,6 @@ class CRM_Contact_Import_Form_MapField extends CRM_Import_Form_MapField {
 
   /**
    * Get the type of the related contact.
-   *
-   * @param string $key
-   *
-   * @return string
    */
   protected function getRelatedContactType(string $key): string {
     $relationship = $this->getRelationshipType($key);
@@ -522,10 +510,6 @@ class CRM_Contact_Import_Form_MapField extends CRM_Import_Form_MapField {
 
   /**
    * Get the sub_type of the related contact.
-   *
-   * @param string $key
-   *
-   * @return string|null
    */
   protected function getRelatedContactSubType(string $key): ?string {
     $relationship = $this->getRelationshipType($key);

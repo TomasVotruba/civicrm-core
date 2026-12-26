@@ -336,10 +336,6 @@ trait CRMTraits_Financial_OrderTrait {
   /**
    * Get the id of the most recently created price field with the given label.
    *
-   * @param string $label
-   *
-   * @return int
-   *
    * @noinspection PhpUnhandledExceptionInspection
    * @noinspection PhpDocMissingThrowsInspection
    */
@@ -354,10 +350,6 @@ trait CRMTraits_Financial_OrderTrait {
 
   /**
    * Get the id of the most recently created price field value with the given label.
-   *
-   * @param string $label
-   *
-   * @return int
    *
    * @noinspection PhpUnhandledExceptionInspection
    * @noinspection PhpDocMissingThrowsInspection

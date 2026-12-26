@@ -120,9 +120,6 @@ class CRM_Core_BAO_CustomField extends CRM_Core_DAO_CustomField {
 
   /**
    * Converts the 'data_type' property to the format used by Api4 and EntityRepository
-   *
-   * @param array $customField
-   * @return string
    */
   public static function getDataTypeString(array $customField): string {
     $map = [
@@ -2697,10 +2694,6 @@ WHERE      f.id IN ($ids)";
 
   /**
    * Determine if an HTML type (optionally for a specific data type) supports option groups.
-   *
-   * @param string $htmlType
-   * @param string|null $dataType
-   * @return bool
    */
   public static function hasOptionGroup(string $htmlType, ?string $dataType = NULL): bool {
     $htmlTypes = array_column(Civi::entity('CustomField')->getOptions('html_type'), NULL, 'id');

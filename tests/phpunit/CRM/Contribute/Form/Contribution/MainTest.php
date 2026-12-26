@@ -179,12 +179,6 @@ class CRM_Contribute_Form_Contribution_MainTest extends CiviUnitTestCase {
 
   /**
    * Get a contribution form object for testing.
-   *
-   * @param array $submittedValues
-   * @param array $params
-   * @param int $formState
-   *
-   * @return \Civi\Test\FormWrapper
    */
   protected function getContributionForm(array $submittedValues = [], array $params = [], int $formState = FormWrapper::VALIDATED): FormWrapper {
     try {

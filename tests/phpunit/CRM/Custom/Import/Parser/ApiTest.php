@@ -68,11 +68,6 @@ $contactID,\"Red,Yellow\t\",Hogwarts\t,2023-02-03
     $this->assertEquals(['R', 'Y'], $values[2]['Pick_Color']);
   }
 
-  /**
-   * @param array $mappings
-   *
-   * @return array
-   */
   protected function getMapperFromFieldMappings(array $mappings): array {
     $mapper = [];
     foreach ($mappings as $mapping) {
@@ -85,10 +80,6 @@ $contactID,\"Red,Yellow\t\",Hogwarts\t,2023-02-03
    * Get the import's datasource form.
    *
    * Defaults to contribution - other classes should override.
-   *
-   * @param array $submittedValues
-   *
-   * @return \Civi\Test\FormWrapper
    */
   protected function getDataSourceForm(array $submittedValues): \Civi\Test\FormWrapper {
     return $this->getTestForm('CRM_Custom_Import_Form_DataSource', $submittedValues);
@@ -98,10 +89,6 @@ $contactID,\"Red,Yellow\t\",Hogwarts\t,2023-02-03
    * Get the import's mapField form.
    *
    * Defaults to contribution - other classes should override.
-   *
-   * @param array $submittedValues
-   *
-   * @return \Civi\Test\FormWrapper
    */
   protected function getMapFieldForm(array $submittedValues): \Civi\Test\FormWrapper {
     return $this->getTestForm('CRM_Custom_Import_Form_MapField', $submittedValues, ['id' => $this->userJobID]);
@@ -111,10 +98,6 @@ $contactID,\"Red,Yellow\t\",Hogwarts\t,2023-02-03
    * Get the import's preview form.
    *
    * Defaults to contribution - other classes should override.
-   *
-   * @param array $submittedValues
-   *
-   * @return \Civi\Test\FormWrapper
    */
   protected function getPreviewForm(array $submittedValues): \Civi\Test\FormWrapper {
     return $this->getTestForm('CRM_CiviImport_Form_Generic_Preview', $submittedValues, ['id' => $this->userJobID]);

@@ -46,9 +46,6 @@ trait EntityLookupTrait {
 
   /**
    * Check if an entity can be looked up
-   *
-   * @param string $nickname
-   * @return bool
    */
   public function isDefined(string $nickname): bool {
     return !is_null($this->getDefinition($nickname));

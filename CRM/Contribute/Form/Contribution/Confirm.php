@@ -50,8 +50,6 @@ class CRM_Contribute_Form_Contribution_Confirm extends CRM_Contribute_Form_Contr
   /**
    * The contact ID of the organization resolved (matched or newly created)
    * by `processOnBehalfOrganization()` for this submission, if any.
-   *
-   * @var int|null
    */
   private ?int $onBehalfOrganizationID = NULL;
 
@@ -142,11 +140,6 @@ class CRM_Contribute_Form_Contribution_Confirm extends CRM_Contribute_Form_Contr
     return NULL;
   }
 
-  /**
-   * @param int $contactID
-   *
-   * @return array
-   */
   public function getCustomFieldsForMembership(int $contactID): array {
     $customFieldsFormatted = [];
     if ($this->getSubmittedValue('onbehalf') &&
@@ -310,11 +303,6 @@ class CRM_Contribute_Form_Contribution_Confirm extends CRM_Contribute_Form_Contr
    *
    * The parameters set in this function should be those 'promised' in
    * https://docs.civicrm.org/dev/en/latest/extensions/payment-processors/paymentclass/#core-parameters
-   *
-   * @param int $financialTypeID
-   * @param int $contactID
-   *
-   * @return array
    */
   private function getPaymentParams(int $financialTypeID, int $contactID): array {
     $paymentParams = $this->getBasePaymentParams();
@@ -354,9 +342,6 @@ class CRM_Contribute_Form_Contribution_Confirm extends CRM_Contribute_Form_Contr
   }
 
   /**
-   * @param int|null $financialTypeID
-   *
-   * @return bool
    * @throws \CRM_Core_Exception
    */
   public function isDeductible(?int $financialTypeID): bool {
@@ -2667,11 +2652,6 @@ class CRM_Contribute_Form_Contribution_Confirm extends CRM_Contribute_Form_Contr
    * This should probably throw the exception instead of catching it and putting it in an array
    * @internal
    *
-   * @param \CRM_Contribute_DAO_Contribution $contribution
-   * @param int $contactID
-   * @param array $paymentParams
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private function processConfirmPayment(\CRM_Contribute_DAO_Contribution $contribution, int $contactID, array $paymentParams): array {
@@ -2727,9 +2707,6 @@ class CRM_Contribute_Form_Contribution_Confirm extends CRM_Contribute_Form_Contr
    * line items as they will have been processed as part of the non-membership
    * contribution.
    *
-   * @param int $membershipTypeID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getLineItemsForMembershipCreate(int $membershipTypeID): array {

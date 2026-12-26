@@ -474,8 +474,6 @@ FROM civicrm_action_schedule cas
   /**
    * Cached function to efficiently get emails from fixed recipient lists
    *
-   * @param array $cids
-   * @return array
    * @throws CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */
@@ -495,9 +493,6 @@ FROM civicrm_action_schedule cas
 
   /**
    * Cached function to efficiently get numbers from fixed recipient lists
-   *
-   * @param array $cids
-   * @return array
    */
   private static function getSmsNumbers(array $cids): array {
     $cacheKey = implode(',', $cids);

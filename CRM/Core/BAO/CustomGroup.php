@@ -1827,8 +1827,6 @@ class CRM_Core_BAO_CustomGroup extends CRM_Core_DAO_CustomGroup {
    * Sort of the inverse of this function:
    * @see \Civi\Api4\Utils\CoreUtil::getCustomGroupExtends
    *
-   * @param string $groupName
-   * @return string
    * @throws \CRM_Core_Exception
    */
   public static function getEntityForGroup(string $groupName): string {
@@ -1844,8 +1842,6 @@ class CRM_Core_BAO_CustomGroup extends CRM_Core_DAO_CustomGroup {
    *
    * CustomGroup.extends pretty much maps 1-1 with entity names, except for facades
    * (e.g. Individual, Organization & Household) which map to their parent entity.
-   * @param string $extends
-   * @return string
    * @see self::getCustomGroupExtendsOptions
    */
   public static function getEntityFromExtends(string $extends): string {

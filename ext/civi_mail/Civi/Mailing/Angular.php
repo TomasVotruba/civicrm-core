@@ -113,10 +113,6 @@ class Angular {
 
   /**
    * Generate HTML partials for Mailing custom field groups.
-   *
-   * @param string $moduleName
-   * @param array $module
-   * @return array
    */
   public static function createAngularPartials(string $moduleName, array $module): array {
     $partials = [];

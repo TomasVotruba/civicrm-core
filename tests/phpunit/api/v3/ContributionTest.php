@@ -60,9 +60,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   protected $_params;
   protected array $pageParams = [];
 
-  /**
-   * @var CiviMailUtils
-   */
   protected CiviMailUtils $mut;
 
   /**
@@ -1050,10 +1047,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get the line total of the contribution's single line item.
    *
-   * @param int $contributionID
-   *
-   * @return float
-   *
    * @throws \CRM_Core_Exception
    */
   private function getContributionLineTotal(int $contributionID): float {
@@ -1277,10 +1270,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Get the financial account of the negative financial item on the contribution's line item.
-   *
-   * @param int $contributionID
-   *
-   * @return int
    *
    * @throws \CRM_Core_Exception
    */
@@ -1569,11 +1558,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Create a pending contribution as a fixture.
-   *
-   * @param array $values
-   * @param string $identifier
-   *
-   * @return int
    */
   private function createPendingContribution(array $values = [], string $identifier = 'default'): int {
     return $this->createTestEntity('Contribution', array_merge([
@@ -2940,12 +2924,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get the activities of a type for a source record.
    *
-   * @param string $activityType
-   * @param int $sourceRecordID
-   * @param string $status
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    */
   private function getActivities(string $activityType, int $sourceRecordID, string $status): array {
@@ -3253,10 +3231,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Create a pending contribution & linked pending pledge record.
    *
-   * @param int $installments
-   *
-   * @return int
-   *
    * @throws \CRM_Core_Exception
    */
   public function createPendingPledgeContribution(int $installments = 1): int {
@@ -3280,11 +3254,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Create a pending contribution & linked pending participant record (along
    * with an event).
-   *
-   * @param int $contactID
-   * @param string $source
-   *
-   * @return int
    *
    * @throws \CRM_Core_Exception
    */
@@ -3329,9 +3298,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get financial transaction amount.
    *
-   * @param int $contId
-   *
-   * @return null|string
    * @throws \CRM_Core_Exception
    */
   public function _getFinancialTrxnAmount(int $contId): ?string {
@@ -3346,9 +3312,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   }
 
   /**
-   * @param int $contributionID
-   *
-   * @return null|string
    * @throws \CRM_Core_Exception
    */
   public function _getFinancialItemAmount(int $contributionID): ?string {
@@ -3529,11 +3492,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Create a recurring contribution as a fixture.
-   *
-   * @param array $values
-   * @param string $identifier
-   *
-   * @return int
    */
   private function createContributionRecur(array $values = [], string $identifier = 'default'): int {
     return $this->createTestEntity('ContributionRecur', array_merge([
@@ -3551,11 +3509,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Create a completed contribution as a fixture.
-   *
-   * @param array $values
-   * @param string $identifier
-   *
-   * @return int
    */
   private function createCompletedContribution(array $values = [], string $identifier = 'default'): int {
     return $this->createPendingContribution(array_merge(['contribution_status_id:name' => 'Completed'], $values), $identifier);
@@ -4423,10 +4376,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
    *
    * ['price_' . $this->ids['PriceField']['basic'] => $this->ids['PriceFieldValue']['basic']]
    *
-   * @param array $contributionPageParams
-   *
-   * @return int
-   *
    * @throws \CRM_Core_Exception
    */
   private function createQuickConfigContributionPage(array $contributionPageParams = []): int {
@@ -4478,10 +4427,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get a contribution, with the status & payment instrument names.
    *
-   * @param int $contributionID
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    */
   private function getContribution(int $contributionID): array {
@@ -4494,10 +4439,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get a recurring contribution, with the status name.
    *
-   * @param int $contributionRecurID
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    */
   private function getContributionRecur(int $contributionRecurID): array {
@@ -4509,10 +4450,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Get a membership, with the status name.
-   *
-   * @param int $membershipID
-   *
-   * @return array
    *
    * @throws \CRM_Core_Exception
    */
@@ -4543,10 +4480,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get the single line item for a contribution.
    *
-   * @param int $contributionID
-   *
-   * @return array
-   *
    * @throws \CRM_Core_Exception
    */
   private function getContributionLineItem(int $contributionID): array {
@@ -4557,10 +4490,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Get the line items for a contribution, without the fields that differ between contributions.
-   *
-   * @param int $contributionID
-   *
-   * @return array
    *
    * @throws \CRM_Core_Exception
    */
@@ -4577,10 +4506,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
   /**
    * Get the payment instrument configured for a payment processor.
    *
-   * @param int $paymentProcessorID
-   *
-   * @return int
-   *
    * @throws \CRM_Core_Exception
    */
   private function getPaymentProcessorInstrumentID(int $paymentProcessorID): int {
@@ -4592,10 +4517,6 @@ class api_v3_ContributionTest extends CiviUnitTestCase {
 
   /**
    * Get the created contribution ID.
-   *
-   * @param string $key
-   *
-   * @return int
    */
   protected function getContributionID(string $key = 'first'): int {
     if (count($this->ids['Contribution']) === 1) {

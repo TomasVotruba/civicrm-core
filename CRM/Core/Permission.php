@@ -552,10 +552,6 @@ class CRM_Core_Permission {
    * Check access to an internal route by path or relative URL, caching the route lookup for this request.
    *
    * External URLs (with scheme or host) and empty paths return TRUE because they cannot be checked.
-   *
-   * @param string $path
-   * @param int|null $contactId
-   * @return bool
    */
   public static function checkMenuItemByPath(string $path, ?int $contactId = NULL): bool {
     $url = parse_url($path);
@@ -574,10 +570,6 @@ class CRM_Core_Permission {
   }
 
   /**
-   * @param array $item
-   * @param int|null $contactId
-   *
-   * @return bool
    * @throws Exception
    */
   public static function checkMenuItem(array $item, ?int $contactId = NULL): bool {
@@ -1051,9 +1043,6 @@ class CRM_Core_Permission {
    *
    * This always includes the permission itself and the super 'all CiviCRM permissions and ACLs'
    * plus any meta-permissions that imply this one.
-   *
-   * @param string $permissionName
-   * @return array
    */
   private static function getImpliedBy(string $permissionName): array {
     if (in_array($permissionName[0], ['@', '*'], TRUE)) {

@@ -13,11 +13,6 @@ trait MailingTestTrait {
 
   /**
    * Helper function to create new mailing.
-   *
-   * @param array $params
-   * @param string $identifier
-   *
-   * @return int
    */
   public function createMailing(array $params = [], string $identifier = 'default'): int {
     $params = array_merge([

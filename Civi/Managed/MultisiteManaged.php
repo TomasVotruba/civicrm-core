@@ -68,9 +68,6 @@ class MultisiteManaged {
    *
    * Follows the same logic for determining an entity belongs on multiple domains as `FieldDomainIdSpecProvider`
    * @see \Civi\Api4\Service\Spec\Provider\FieldDomainIdSpecProvider
-   *
-   * @param array $managedRecord
-   * @return bool
    */
   protected function isCopiable(array $managedRecord): bool {
     if ($managedRecord['params']['version'] != 4) {

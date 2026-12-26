@@ -291,9 +291,6 @@ class CRM_Upgrade_Incremental_MessageTemplates {
    * individual revisions wouldn't accurately be checking against the right is_reserved version to see
    * if it had changed.
    * @todo - do we still need those earlier per-version runs? e.g. the token replacement functions should still work as-is?
-   *
-   * @param CRM_Queue_TaskContext $ctx
-   * @return bool
    */
   public static function updateReservedAndMaybeDefaultTemplates(CRM_Queue_TaskContext $ctx): bool {
     // This has to come first otherwise it would be checking against is_reserved we already updated.

@@ -133,9 +133,6 @@ class CRM_Contribute_RecurTokens extends CRM_Core_EntityTokens {
   }
 
   /**
-   * @param \Civi\Token\Event\TokenValueEvent $e
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function getPrefetchFields(\Civi\Token\Event\TokenValueEvent $e): array {

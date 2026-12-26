@@ -206,9 +206,6 @@ class CRM_Core_BAO_MessageTemplate extends CRM_Core_DAO_MessageTemplate {
   /**
    * Get the appropriate pdf format for the given template.
    *
-   * @param string $workflow
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public static function getPDFFormatForTemplate(string $workflow): array {

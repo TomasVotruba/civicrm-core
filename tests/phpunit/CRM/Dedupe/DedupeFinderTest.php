@@ -791,9 +791,6 @@ class CRM_Dedupe_DedupeFinderTest extends CiviUnitTestCase {
   }
 
   /**
-   * @param array $params
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    */
   public function getMatchesByCustomFields(array $params): void {

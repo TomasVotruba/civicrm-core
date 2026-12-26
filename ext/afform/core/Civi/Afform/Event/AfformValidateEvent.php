@@ -8,9 +8,6 @@ use Civi\Api4\Action\Afform\Submit;
 
 class AfformValidateEvent extends AfformBaseEvent {
 
-  /**
-   * @var array
-   */
   private array $errors = [];
 
   private array $entityFieldDefn = [];
@@ -42,10 +39,6 @@ class AfformValidateEvent extends AfformBaseEvent {
 
   /**
    * Add an error
-   *
-   * @param string $errorMsg
-   *
-   * @return void
    */
   public function addError(string $errorMsg): void {
     $this->errors[] = $errorMsg;
@@ -53,10 +46,6 @@ class AfformValidateEvent extends AfformBaseEvent {
 
   /**
    * Replace all existing errors with the specified array
-   *
-   * @param array $errors
-   *
-   * @return void
    */
   public function setErrors(array $errors): void {
     $this->errors = $errors;

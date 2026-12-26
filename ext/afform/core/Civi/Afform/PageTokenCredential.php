@@ -119,9 +119,6 @@ class PageTokenCredential extends AutoService {
   /**
    * When processing CRM_Core_Invoke, check to see if our token allows us to handle this request.
    *
-   * @param string $route
-   * @param array $jwt
-   * @return bool
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */

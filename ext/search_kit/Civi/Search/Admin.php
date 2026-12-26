@@ -214,10 +214,6 @@ class Admin {
 
   /**
    * Build default columns - these are used when creating a new search with this entity
-   *
-   * @param array $entity
-   * @param iterable $getFields
-   * @return array
    */
   private static function getDefaultColumns(array $entity, iterable $getFields): array {
     // Start with id & label
@@ -257,9 +253,6 @@ class Admin {
    * Add in FK fields for implicit joins.
    *
    * For example, add a `campaign_id.title` field to the Contribution entity.
-   *
-   * @param array $schema
-   * @return array
    */
   private static function addImplicitFKFields(array $schema):array {
     foreach ($schema as &$entity) {
@@ -322,9 +315,6 @@ class Admin {
 
   /**
    * Find all the ways each entity can be joined.
-   *
-   * @param array $allowedEntities
-   * @return array
    */
   public static function getJoins(array $allowedEntities):array {
     $joins = [];

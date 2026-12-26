@@ -244,11 +244,6 @@ class CRM_Utils_Cache_FileCache implements CRM_Utils_Cache_Interface {
    * The data is written to a temporary file in the same directory and then
    * renamed over the target. Readers see either the old or the new file,
    * never a partial write.
-   *
-   * @param string $path
-   * @param string $data
-   *
-   * @return bool
    */
   private function writeAtomically(string $path, string $data): bool {
     try {
@@ -329,11 +324,6 @@ class CRM_Utils_Cache_FileCache implements CRM_Utils_Cache_Interface {
    * Rename a cache file.
    *
    * Split out so tests can simulate a failed rename.
-   *
-   * @param string $from
-   * @param string $to
-   *
-   * @return bool
    */
   protected function renameFile(string $from, string $to): bool {
     return @rename($from, $to);

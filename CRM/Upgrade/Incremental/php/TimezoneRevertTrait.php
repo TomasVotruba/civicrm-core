@@ -88,8 +88,6 @@ trait CRM_Upgrade_Incremental_php_TimezoneRevertTrait {
    * might turn off logging before running upgrades, and (b) there may not be a
    * complete record anyway. People can drop the new column if they don't need
    * it.
-   * @param \CRM_Queue_TaskContext $ctx
-   * @return bool
    */
   public static function fillBackupEventDates(CRM_Queue_TaskContext $ctx): bool {
     // We only run if the field is timestamp, so don't need to check about that.
@@ -110,9 +108,6 @@ trait CRM_Upgrade_Incremental_php_TimezoneRevertTrait {
    * revert - provided that the records have not changed.
    *
    * But some records may have changed. `convertModifiedEvents()` will address those.
-   *
-   * @param \CRM_Queue_TaskContext|null $ctx
-   * @return bool
    */
   public static function revertEventDates(?CRM_Queue_TaskContext $ctx = NULL): bool {
     // We only run if the field is timestamp, so don't need to check about that.
@@ -152,9 +147,6 @@ trait CRM_Upgrade_Incremental_php_TimezoneRevertTrait {
    *
    * By default, this will borrow the current user (sysadmin)'s timezone as the representative skewTz.
    * This can be overridden with env-var `CIVICRM_TZ_SKEW`.
-   *
-   * @param \CRM_Queue_TaskContext|null $ctx
-   * @return bool
    */
   public static function convertModifiedEvents(?CRM_Queue_TaskContext $ctx = NULL): bool {
     $skewTz = self::pickSkewTz();
@@ -262,10 +254,6 @@ trait CRM_Upgrade_Incremental_php_TimezoneRevertTrait {
 
   /**
    * Find the slice of `civicrm_log` which occurred between version $X and version $Y.
-   *
-   * @param string $lowVersion
-   * @param string $highVersion
-   * @return array
    */
   protected static function findLogRange(string $lowVersion, string $highVersion): array {
     $lowLog = CRM_Core_DAO::executeQuery('SELECT id FROM civicrm_log WHERE entity_table = "civicrm_domain" AND data LIKE %1 ORDER BY id LIMIT 1', [

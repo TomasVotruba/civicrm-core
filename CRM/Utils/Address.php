@@ -359,10 +359,6 @@ class CRM_Utils_Address {
 
   /**
    * Extract the billing fields from the form submission and format them for display.
-   *
-   * @param array $params
-   *
-   * @return string
    */
   public static function getFormattedBillingAddressFieldsFromParameters(array $params): string {
     $billingLocationTypeID = CRM_Core_BAO_LocationType::getBilling();
@@ -414,10 +410,6 @@ class CRM_Utils_Address {
   }
 
   /**
-   * @param array $address
-   * @param bool $isResolveWorldRegion
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    */
   private static function addLabelFields(array &$address, bool $isResolveWorldRegion): void {

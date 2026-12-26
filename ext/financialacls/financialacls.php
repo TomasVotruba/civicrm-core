@@ -389,11 +389,6 @@ function _civicrm_financial_acls_check_permissioned_line_items($id, $op, $force 
 
 /**
  * Get the permission required to perform this action on this financial type.
- *
- * @param int $financialTypeID
- * @param string $action
- *
- * @return string
  */
 function _financialacls_getRequiredPermission(int $financialTypeID, string $action): string {
   $financialType = CRM_Core_PseudoConstant::getName('CRM_Contribute_DAO_Contribution', 'financial_type_id', $financialTypeID);

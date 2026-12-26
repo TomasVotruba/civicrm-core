@@ -137,10 +137,6 @@ trait EventTestTrait {
    *
    * If only one has been created it will be selected. Otherwise
    * you should pass in the appropriate identifier.
-   *
-   * @param string $identifier
-   *
-   * @return int
    */
   protected function getEventID(string $identifier = 'event'): int {
     if (isset($this->ids['Event'][$identifier])) {
@@ -171,10 +167,6 @@ trait EventTestTrait {
    *
    * Note this does not actually retrieve the event from the database
    * although it arguably might be more useful.
-   *
-   * @param string $identifier
-   *
-   * @return array
    */
   protected function getEvent(string $identifier): array {
     foreach ($this->testRecords as $record) {
@@ -220,10 +212,6 @@ trait EventTestTrait {
 
   /**
    * Get example data with which to create the event.
-   *
-   * @param string $name
-   *
-   * @return array
    */
   protected function getEventExampleData(string $name = 'PaidEvent'): array {
     try {

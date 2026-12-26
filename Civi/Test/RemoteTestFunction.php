@@ -79,10 +79,6 @@ class RemoteTestFunction {
 
   /**
    * Lookup the implementation of a remote-test-function.
-   *
-   * @param string $class
-   * @param string $name
-   * @return \Civi\Test\RemoteTestFunction|null
    */
   public static function byName(string $class, string $name): ?RemoteTestFunction {
     $id = md5("{$class}::{$name}");
@@ -118,8 +114,6 @@ class RemoteTestFunction {
 
   /**
    * Name of the test-class which defined the RTF.
-   *
-   * @var string
    */
   private string $class;
 
@@ -127,33 +121,23 @@ class RemoteTestFunction {
    * Logical name of the remote executable.
    *
    * This is often eponymous with the test-function but it may vary.
-   *
-   * @var string
    */
   private string $name;
 
-  /**
-   * @var string
-   */
   private string $id;
 
   /**
    * Path to a file with local metadata about the RTF.
-   *
-   * @var string
    */
   private string $indexFile;
 
   /**
    * Path to a file with the minimal/extracted version of the RTF.
-   *
-   * @var string
    */
   private string $codeFile;
 
   /**
    * How to submit the request. One of: "POST", "GET", "LOCAL"
-   * @var string
    */
   protected string $requestMethod = 'POST';
 

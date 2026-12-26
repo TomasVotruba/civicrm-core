@@ -670,10 +670,6 @@ class CRM_Core_Form extends HTML_QuickForm_Page {
 
   /**
    * Register a field with quick form as supporting a file upload.
-   *
-   * @param array $fieldNames
-   *
-   * @return void
    */
   public function registerFileField(array $fieldNames): void {
     // hack for field type File
@@ -2446,9 +2442,6 @@ class CRM_Core_Form extends HTML_QuickForm_Page {
   /**
    * Verify that a contact ID is authenticated as a valid contact by checksum
    *
-   * @param int|null $contactID
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   protected function validateAuthenticatedCheckSumContactID(?int $contactID): int {

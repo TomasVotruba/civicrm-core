@@ -1866,10 +1866,6 @@ $text
 
   /**
    * Get ActivityContact IDs keyed by "record_type_id:contact_id"
-   *
-   * @param int $activityId
-   *
-   * @return array
    */
   private function getActivityContactIds(int $activityId): array {
     return ActivityContact::get(FALSE)

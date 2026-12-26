@@ -149,9 +149,6 @@ class CRM_Core_BAO_UserJob extends CRM_Core_DAO_UserJob {
   /**
    * Is this id a Template.
    *
-   * @param int $id
-   *
-   * @return bool
    * @throws \CRM_Core_Exception
    */
   private static function isTemplate(int $id) : bool {
@@ -335,9 +332,6 @@ class CRM_Core_BAO_UserJob extends CRM_Core_DAO_UserJob {
   /**
    * Get user job type.
    *
-   * @param string $type
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public static function getType(string $type): array {

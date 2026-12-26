@@ -135,10 +135,6 @@ class CRM_Member_BAO_Membership extends CRM_Member_DAO_Membership {
    * Rename keys given as unique field names, which copyValues() accepted, to field names.
    *
    * @internal
-   *
-   * @param array $params
-   *
-   * @return array
    */
   public static function useFieldNames(array $params): array {
     foreach (self::fields() as $uniqueName => $field) {
@@ -469,10 +465,6 @@ class CRM_Member_BAO_Membership extends CRM_Member_DAO_Membership {
    * 'default_membership_type_amount' price set - see
    * CRM_Price_BAO_PriceSet::getDefaultPriceSet().
    *
-   * @param int $membershipTypeID
-   * @param int $membershipID
-   *
-   * @return array|null
    * @throws \CRM_Core_Exception
    */
   private static function getDefaultLineItem(int $membershipTypeID, int $membershipID): ?array {

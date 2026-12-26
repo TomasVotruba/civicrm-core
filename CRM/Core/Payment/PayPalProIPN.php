@@ -41,8 +41,6 @@ class CRM_Core_Payment_PayPalProIPN {
 
   /**
    * The ContributionRecur ID (NULL if not set)
-   *
-   * @var int|null
    */
   protected ?int $contributionRecurID = NULL;
 
@@ -68,8 +66,6 @@ class CRM_Core_Payment_PayPalProIPN {
 
   /**
    * The Contact ID associated with the IPN/Payment
-   *
-   * @var int|null
    */
   private ?int $contactID = NULL;
 
@@ -253,9 +249,6 @@ class CRM_Core_Payment_PayPalProIPN {
   /**
    * Process recurring contributions.
    *
-   * @param array $input
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    * @throws \Random\RandomException
@@ -355,9 +348,6 @@ class CRM_Core_Payment_PayPalProIPN {
   }
 
   /**
-   * @param array $input
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    */
   protected function single(array $input): void {
@@ -416,9 +406,6 @@ class CRM_Core_Payment_PayPalProIPN {
   /**
    * Gets PaymentProcessorID for PayPal
    *
-   * @param int|null $contributionRecurID
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    * @throws \Civi\API\Exception\UnauthorizedException
    */

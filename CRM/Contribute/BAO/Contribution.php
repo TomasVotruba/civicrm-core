@@ -307,10 +307,6 @@ class CRM_Contribute_BAO_Contribution extends CRM_Contribute_DAO_Contribution {
    * not already supplied. This is intended to be deprecated - we should get the correct line
    * items incoming.
    *
-   * @param array $params
-   * @param int|null $contributionID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private static function getFullLineItems(array &$params, ?int $contributionID): array {
@@ -2381,11 +2377,6 @@ INNER JOIN civicrm_activity ON civicrm_activity_contact.activity_id = civicrm_ac
    * CRM_Contribute_Form_Contribution::getAvailableContributionStatuses()
    * (which filters the status-change dropdown) call this, so the two can't
    * drift apart again.
-   *
-   * @param int $oldContributionStatusID
-   * @param int $newContributionStatusID
-   *
-   * @return bool
    */
   public static function isValidStatusTransition(int $oldContributionStatusID, int $newContributionStatusID): bool {
     $contributionStatuses = array_column(\Civi::entity('Contribution')->getOptions('contribution_status_id'), NULL, 'id');
@@ -3298,10 +3289,6 @@ INNER JOIN civicrm_activity ON civicrm_activity_contact.activity_id = civicrm_ac
 
   /**
    * Create array of last financial item id's.
-   *
-   * @param int $contributionId
-   *
-   * @return array
    */
   public static function getLastFinancialItemIds(int $contributionId): array {
     $sql = "SELECT fi.id, li.price_field_value_id, li.tax_amount, fi.financial_account_id
@@ -3333,10 +3320,6 @@ INNER JOIN civicrm_activity ON civicrm_activity_contact.activity_id = civicrm_ac
 
   /**
    * Get invoice_number for contribution.
-   *
-   * @param int $contributionID
-   *
-   * @return string|null
    */
   public static function getInvoiceNumber(int $contributionID): ?string {
     $invoicePrefix = Civi::settings()->get('invoice_prefix');
@@ -3346,10 +3329,6 @@ INNER JOIN civicrm_activity ON civicrm_activity_contact.activity_id = civicrm_ac
   /**
    * Load the values needed for the event message.
    *
-   * @param int $eventID
-   * @param int $participantID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function loadEventMessageTemplateParams(int $eventID, int $participantID): array {

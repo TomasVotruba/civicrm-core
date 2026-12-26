@@ -158,9 +158,6 @@ trait CRM_Contribute_Form_ContributeFormTrait {
    *
    * This could be moved - maybe to the EntityLookupTrait. For now
    * making it private should make it easy to revisit.
-   *
-   * @param string $entity
-   * @return bool
    */
   private function isEntityEnabled(string $entity): bool {
     return array_key_exists($entity, \Civi::service('action_object_provider')->getEntities());

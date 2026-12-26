@@ -275,10 +275,6 @@ class CRM_Core_BAO_OptionValue extends CRM_Core_DAO_OptionValue {
 
   /**
    * Is the option group used by any custom field?
-   *
-   * @param string $groupName
-   *
-   * @return bool
    */
   private static function isCustomFieldOptionGroup(string $groupName): bool {
     $groupId = CRM_Core_BAO_OptionGroup::getIdByName($groupName);

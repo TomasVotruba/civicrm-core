@@ -154,10 +154,6 @@ class CRM_Utils_EnglishNumber {
 
   /**
    * Determine if a string looks like
-   *
-   * @param string $english
-   *
-   * @return bool
    */
   public static function isNumeric(string $english): bool {
     static $pat;

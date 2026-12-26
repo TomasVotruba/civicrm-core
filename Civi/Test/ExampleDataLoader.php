@@ -55,11 +55,6 @@ class ExampleDataLoader {
     return $all[$name] ?? NULL;
   }
 
-  /**
-   * @param string $name
-   *
-   * @return array|null
-   */
   public function getFull(string $name): ?array {
     $example = $this->getMeta($name);
     if ($example === NULL) {

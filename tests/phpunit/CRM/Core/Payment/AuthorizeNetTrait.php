@@ -30,11 +30,6 @@ trait CRM_Core_Payment_AuthorizeNetTrait {
 
   /**
    * Create test Authorize.net instance.
-   *
-   * @param array $params
-   * @param string $identifier
-   *
-   * @return int
    */
   public function paymentProcessorAuthorizeNetCreate(array $params = [], string $identifier = 'authorize_net'): int {
     $params = array_merge([

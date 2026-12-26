@@ -82,9 +82,6 @@ class CRM_Contact_Tokens extends CRM_Core_EntityTokens {
    *
    * To short-circuit token-processing in irrelevant contexts,
    * override this.
-   *
-   * @param \Civi\Token\TokenProcessor $processor
-   * @return bool
    */
   public function checkActive(TokenProcessor $processor): bool {
     return in_array($this->getEntityIDField(), $processor->context['schema'], TRUE);
@@ -439,11 +436,6 @@ class CRM_Contact_Tokens extends CRM_Core_EntityTokens {
   /**
    * Get the contact for the row.
    *
-   * @param int $contactId
-   * @param array $requiredFields
-   * @param bool $getAll
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getContact(int $contactId, array $requiredFields, bool $getAll = FALSE): array {
@@ -760,11 +752,6 @@ class CRM_Contact_Tokens extends CRM_Core_EntityTokens {
    * Here we figure out the entities where swapping in the primary fields makes sense.
    * This is the case when there is no billing address at all, but we don't want to 'supplement'
    * a partial billing address with data from a possibly-completely-different primary address.
-   *
-   * @param array $billingFields
-   * @param array $contact
-   *
-   * @return array
    */
   private function getEmptyBillingEntities(array $billingFields, array $contact): array {
     $billingEntitiesToReplaceWithPrimary = [];

@@ -23,10 +23,6 @@ trait CRMTraits_Financial_PriceSetTrait {
 
   /**
    * Get the created price set id.
-   *
-   * @param string $key
-   *
-   * @return int
    */
   protected function getPriceSetID(string $key = 'membership'):int {
     if (isset($this->ids['PriceSet'][$key])) {
@@ -41,10 +37,6 @@ trait CRMTraits_Financial_PriceSetTrait {
    * Get the appropriate price field label for the given contribution page.
    *
    * This works for quick config pages with only one option.
-   *
-   * @param int $contributionPageID
-   *
-   * @return string
    *
    * @noinspection PhpUnhandledExceptionInspection
    * @noinspection PhpDocMissingThrowsInspection
@@ -61,10 +53,6 @@ trait CRMTraits_Financial_PriceSetTrait {
 
   /**
    * Get the created price field id.
-   *
-   * @param string $key
-   *
-   * @return int
    */
   protected function getPriceFieldID(string $key = 'membership'):int {
     return $this->ids['PriceField'][$key];
@@ -293,11 +281,6 @@ trait CRMTraits_Financial_PriceSetTrait {
 
   /**
    * Add a financial type to api values that don't set one by id or name.
-   *
-   * @param array $values
-   * @param int $financialTypeID
-   *
-   * @return array
    */
   private function withDefaultFinancialType(array $values, int $financialTypeID): array {
     if (!array_key_exists('financial_type_id:name', $values)) {
@@ -329,9 +312,6 @@ trait CRMTraits_Financial_PriceSetTrait {
 
   /**
    * Get the label for the form price field - eg price_6
-   * @param string $key
-   *
-   * @return string
    */
   protected function getPriceFieldFormLabel(string $key): string {
     return 'price_' . $this->ids['PriceField'][$key];

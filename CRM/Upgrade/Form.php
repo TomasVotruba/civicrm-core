@@ -872,8 +872,6 @@ SET    version = '$version'
 
   /**
    * After core schema is up-to-date, ensure that
-   * @param \CRM_Queue_TaskContext $ctx
-   * @return bool
    */
   public static function enqueueExtUpgrades(CRM_Queue_TaskContext $ctx): bool {
     CRM_Core_Config::singleton(TRUE, TRUE);

@@ -256,9 +256,6 @@ class CRM_Core_BAO_FinancialTrxnTest extends CiviUnitTestCase {
   /**
    * Get the most recent payment trxn for a contribution.
    *
-   * @param int $contributionID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private function getLatestPaymentTrxn(int $contributionID): array {
@@ -302,10 +299,6 @@ class CRM_Core_BAO_FinancialTrxnTest extends CiviUnitTestCase {
   /**
    * Get the from financial account of the fee trxn of the given amount.
    *
-   * @param int $contributionID
-   * @param float $feeAmount
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   private function getFeeTrxnFromAccountID(int $contributionID, float $feeAmount): int {

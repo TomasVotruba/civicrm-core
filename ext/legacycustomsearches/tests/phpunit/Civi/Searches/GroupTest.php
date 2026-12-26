@@ -423,10 +423,6 @@ class GroupTest extends TestCase implements HeadlessInterface, HookInterface, Tr
 
   /**
    * Replace placeholder form values with created IDS.
-   *
-   * @param array $formValues
-   *
-   * @return array
    */
   private function replaceFormValuesPlaceholders(array $formValues): array {
     if (!empty($formValues['excludeGroups'])) {
@@ -452,11 +448,6 @@ class GroupTest extends TestCase implements HeadlessInterface, HookInterface, Tr
     return $formValues;
   }
 
-  /**
-   * @param array $contactIDs
-   *
-   * @return array
-   */
   private function replaceIDSPlaceholders(array $contactIDs): array {
     foreach ($contactIDs as $index => $id) {
       if ($id > 2) {

@@ -1906,11 +1906,6 @@ class ACLGetTest extends \CiviUnitTestCase {
     $this->cleanupCachedPermissions();
   }
 
-  /**
-   * @param array $permissions
-   *
-   * @return int
-   */
   private function createPermissionedUser(array $permissions): int {
     $this->setPermissions($permissions);
     return $this->createLoggedInUser();

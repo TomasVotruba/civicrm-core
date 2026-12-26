@@ -615,12 +615,6 @@ class CRM_Utils_Mail {
    * (dev/core#6202). So, in HTML, spaces inside those quotes are not used as
    * break points. A line that would still be over 998 characters is wrapped
    * at any space, as before.
-   *
-   * @param string $body
-   * @param bool $isHtml
-   * @param int $width
-   *
-   * @return string
    */
   public static function wrapLongLines(string $body, bool $isHtml = FALSE, int $width = 750): string {
     $placeholder = "\x1A";

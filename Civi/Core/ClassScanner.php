@@ -107,9 +107,6 @@ class ClassScanner {
   /**
    * Key of an entry in the 'index' cache. Each runtime (CLI, each vhost) may see a different
    * set of classes, so it keeps its own entries.
-   *
-   * @param string $name
-   * @return string
    */
   private static function indexKey(string $name): string {
     return md5(\CRM_Core_Config_Runtime::getId() . '/' . $name);

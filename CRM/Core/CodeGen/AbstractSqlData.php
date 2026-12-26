@@ -9,11 +9,6 @@ abstract class CRM_Core_CodeGen_AbstractSqlData {
 
   /**
    * Determine the relative order of two option-groups.
-   *
-   * @param \CRM_Core_CodeGen_OptionGroup $a
-   * @param \CRM_Core_CodeGen_OptionGroup $b
-   *
-   * @return int
    */
   public static function compare(CRM_Core_CodeGen_OptionGroup $a, CRM_Core_CodeGen_OptionGroup $b): int {
     if ($a->sortKey !== $b->sortKey) {

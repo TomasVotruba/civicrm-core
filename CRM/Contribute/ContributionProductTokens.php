@@ -82,9 +82,6 @@ class CRM_Contribute_ContributionProductTokens extends CRM_Core_EntityTokens {
   /**
    * Get the fields required to prefetch the entity.
    *
-   * @param \Civi\Token\Event\TokenValueEvent $e
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function getPrefetchFields(TokenValueEvent $e): array {

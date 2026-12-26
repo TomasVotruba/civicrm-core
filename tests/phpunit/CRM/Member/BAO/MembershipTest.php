@@ -48,12 +48,6 @@ class CRM_Member_BAO_MembershipTest extends CiviUnitTestCase {
 
   /**
    * Create membership type using given organization id.
-   *
-   * @param int $organizationId
-   * @param bool $withRelationship
-   * @param int $maxRelated
-   *
-   * @return array
    */
   private function createMembershipType(int $organizationId, bool $withRelationship = FALSE, int $maxRelated = 0): array {
     return $this->createTestEntity('MembershipType', [
@@ -74,10 +68,6 @@ class CRM_Member_BAO_MembershipTest extends CiviUnitTestCase {
 
   /**
    * Get count of related memberships by parent membership id.
-   *
-   * @param int $membershipId
-   *
-   * @return int
    */
   private function getRelatedMembershipsCount(int $membershipId): int {
     return $this->callAPISuccess("Membership", 'getcount', [
@@ -1106,10 +1096,6 @@ class CRM_Member_BAO_MembershipTest extends CiviUnitTestCase {
 
   /**
    * Creates the given amount of contacts.
-   *
-   * @param int $count
-   *
-   * @return array
    */
   private function createContacts(int $count): array {
     $contacts = [];
@@ -1135,11 +1121,6 @@ class CRM_Member_BAO_MembershipTest extends CiviUnitTestCase {
 
   /**
    * Creates a related membership for the given contact ID.
-   *
-   * @param int $contactID
-   * @param array $parentMembership
-   *
-   * @return array
    */
   private function createRelatedMembershipForContact(int $contactID, array $parentMembership): array {
     return $this->createTestEntity('Membership', [

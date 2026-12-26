@@ -166,10 +166,6 @@ class CRM_Core_BAO_Country extends CRM_Core_DAO_Country {
 
   /**
    * Provide cached default currency symbol.
-   *
-   * @param string|null $defaultCurrency
-   *
-   * @return string
    */
   public static function defaultCurrencySymbol(?string $defaultCurrency = NULL): string {
     $cachedSymbol = Civi::$statics[__METHOD__] ?? NULL;

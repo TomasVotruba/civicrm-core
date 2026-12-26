@@ -147,10 +147,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Is the text stored in html format.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   public function isHTMLTextField(string $fieldName): bool {
     return ($this->getMetadataForField($fieldName)['input_type'] ?? NULL) === 'RichTextEditor';
@@ -209,10 +205,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Is the given field a boolean field.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   protected function isBooleanField(string $fieldName): bool {
     return $this->getMetadataForField($fieldName)['data_type'] === 'Boolean';
@@ -220,10 +212,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Is the given field a date field.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   protected function isDateField(string $fieldName): bool {
     return in_array($this->getMetadataForField($fieldName)['data_type'], ['Timestamp', 'Date'], TRUE);
@@ -231,10 +219,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Is the given field a pseudo field.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   protected function isPseudoField(string $fieldName): bool {
     return str_contains($fieldName, ':');
@@ -242,10 +226,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Is the given field a custom field.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   protected function isCustomField(string $fieldName) : bool {
     return (bool) \CRM_Core_BAO_CustomField::getKeyID($fieldName);
@@ -253,10 +233,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Is the given field a date field.
-   *
-   * @param string $fieldName
-   *
-   * @return bool
    */
   protected function isMoneyField(string $fieldName): bool {
     return $this->getMetadataForField($fieldName)['data_type'] === 'Money';
@@ -522,9 +498,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
   /**
    * Get the fields required to prefetch the entity.
    *
-   * @param \Civi\Token\Event\TokenValueEvent $e
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function getPrefetchFields(TokenValueEvent $e): array {
@@ -580,10 +553,6 @@ class CRM_Core_EntityTokens extends AbstractTokenSubscriber {
 
   /**
    * Get the apiv4 style custom field name.
-   *
-   * @param int $id
-   *
-   * @return string
    *
    * @throws \CRM_Core_Exception
    */

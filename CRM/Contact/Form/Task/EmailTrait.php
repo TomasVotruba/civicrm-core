@@ -579,10 +579,6 @@ trait CRM_Contact_Form_Task_EmailTrait {
 
   /**
    * Get any attachments.
-   *
-   * @param array $formValues
-   *
-   * @return array
    */
   protected function getAttachments(array $formValues): array {
     $attachments = [];

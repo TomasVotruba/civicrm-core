@@ -148,10 +148,6 @@ class CheckoutOptionUtils {
    *   what's printed on a physical card) but doPayment() and payment
    *   processors expect a 4 digit year, so it is expanded here (assuming the
    *   current century).
-   *
-   * @param array $paramsToMap
-   *
-   * @return array
    */
   public static function mapCardParams(array $paramsToMap): array {
     if (array_key_exists('expiry_month', $paramsToMap)) {

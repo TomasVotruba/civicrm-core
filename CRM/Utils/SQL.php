@@ -207,10 +207,6 @@ class CRM_Utils_SQL {
 
   /**
    * Does the DSN indicate the connection should use ssl.
-   *
-   * @param string $dsn
-   *
-   * @return bool
    */
   public static function isSSLDSN(string $dsn):bool {
     // Note that ssl= below is not an official PEAR::DB option. It doesn't know

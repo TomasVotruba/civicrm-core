@@ -1100,11 +1100,6 @@ abstract class CRM_Utils_System_Base {
 
   /**
    * Output JSON response to the client
-   *
-   * @param array $response
-   * @param int $httpResponseCode
-   *
-   * @return void
    */
   public static function sendJSONResponse(array $response, int $httpResponseCode): void {
     http_response_code($httpResponseCode);
@@ -1299,11 +1294,6 @@ abstract class CRM_Utils_System_Base {
 
   /**
    * Get email field name from form values
-   *
-   * @param CRM_Core_Form $form
-   * @param array $fields
-   *
-   * @return string
    */
   public function getEmailFieldName(CRM_Core_Form $form, array $fields):string {
     $emailName = '';

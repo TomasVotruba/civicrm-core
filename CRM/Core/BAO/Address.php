@@ -879,11 +879,6 @@ ORDER BY civicrm_address.is_primary DESC, civicrm_address.location_type_id DESC,
     }
   }
 
-  /**
-   * @param int $addressId
-   *
-   * @return array|null
-   */
   private static function fetchAddressRow(int $addressId): ?array {
     return CRM_Core_DAO::executeQuery('SELECT * FROM civicrm_address WHERE id = %1', [1 => [$addressId, 'Integer']])->fetchAll()[0] ?? NULL;
   }

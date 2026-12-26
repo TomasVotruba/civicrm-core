@@ -142,8 +142,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
    *
    * Deleted contacts are not filtered out, since import is used to undelete.
    *
-   * @param int $contactID
-   * @return bool
    * @throws \CRM_Core_Exception
    */
   private function defineExistingContact(int $contactID): bool {
@@ -217,9 +215,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   }
 
   /**
-   * @param string $entity
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getImportFieldsForEntity(string $entity): array {
@@ -315,11 +310,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
    */
   public $_contactType;
 
-  /**
-   * @param string $contactType
-   *
-   * @return CRM_Import_Parser
-   */
   public function setContactType(string $contactType): CRM_Import_Parser {
     $this->_contactType = $contactType;
     return $this;
@@ -332,11 +322,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
    */
   public $_contactSubType;
 
-  /**
-   * @param int|null $contactSubType
-   *
-   * @return self
-   */
   public function setContactSubType(?int $contactSubType): self {
     $this->_contactSubType = $contactSubType;
     return $this;
@@ -491,11 +476,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
 
   /**
    * Add imported contacts to groups.
-   *
-   * @param array $contactIDs
-   * @param array $groups
-   *
-   * @return array
    */
   private function addImportedContactsToNewGroup(array $contactIDs, array $groups): array {
     $groupAdditions = [];
@@ -587,9 +567,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   /**
    * Get the default dedupe rule name for the contact type.
    *
-   * @param string $contactType
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   protected function getDefaultRuleForContactType(string $contactType): string {
@@ -634,9 +611,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   /**
    * Get the import action for the given entity.
    *
-   * @param string $entity
-   *
-   * @return string
    * @throws \CRM_Core_Exception
    */
   public function getActionForEntity(string $entity): string {
@@ -648,9 +622,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
    *
    * If none are returned then the code will use a default 'Unsupervised' rule in `getContactID`
    *
-   * @param string $entity
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getDedupeRulesForEntity(string $entity): array {
@@ -660,21 +631,12 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   /**
    * Get the import action for the given entity.
    *
-   * @param string $entity
-   *
-   * @return string|null
    * @throws \CRM_Core_Exception
    */
   protected function getContactTypeForEntity(string $entity): ?string {
     return $this->getUserJob()['metadata']['entity_configuration'][$entity]['contact_type'] ?? NULL;
   }
 
-  /**
-   * @param string $entity
-   * @param string $action
-   *
-   * @return array
-   */
   public function getRequiredFieldsForEntity(string $entity, string $action): array {
     $entityMetadata = $this->getAvailableImportEntities()[$entity];
     if ($action === 'select') {
@@ -715,11 +677,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
    *     [['invoice_id'], ['trxn_id'], ['id']],
    *     ['total_amount', 'financial_type_id]
    *   ]
-   *
-   * @param array $requiredFields
-   * @param array $params
-   *
-   * @return array
    */
   protected function getMissingFields(array $requiredFields, array $params): array {
     if (empty($requiredFields)) {
@@ -1193,12 +1150,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
    * and it is converted to
    *
    *  ['name' => 'first_name', 'mapping_id' => 1, 'column_number' => 5],
-   *
-   * @param array $fieldMapping
-   * @param int $mappingID
-   * @param int $columnNumber
-   *
-   * @return array
    */
   public function getMappingFieldFromMapperInput(array $fieldMapping, int $mappingID, int $columnNumber): array {
     return [
@@ -1268,9 +1219,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   /**
    * Get the row from the csv mapped to our parameters.
    *
-   * @param array $values
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   public function getMappedRow(array $values): array {
@@ -1315,13 +1263,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   /**
    * Run import.
    *
-   * @param \CRM_Queue_TaskContext $taskContext
-   *
-   * @param int $userJobID
-   * @param int $limit
-   * @param int $offset
-   *
-   * @return bool
    * @throws \CRM_Core_Exception
    */
   public static function runJob(\CRM_Queue_TaskContext $taskContext, int $userJobID, int $limit, int $offset): bool {
@@ -1451,10 +1392,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
   }
 
   /**
-   * @param string $entity
-   * @param int $id
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function checkEntityExists(string $entity, int $id): array {
@@ -1469,11 +1406,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
     }
   }
 
-  /**
-   * @param array|null $row
-   *
-   * @return bool
-   */
   public function validateRow(?array $row): bool {
     try {
       $rowNumber = $row['_id'];
@@ -1542,9 +1474,6 @@ abstract class CRM_Import_Parser implements UserJobInterface {
 
   /**
    * Given an array of contact values, figure out the contact type.
-   *
-   * @param array $values
-   * @return string
    */
   protected function guessContactType(array $values): string {
     if (!empty($values['contact_type'])) {

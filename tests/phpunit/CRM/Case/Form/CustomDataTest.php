@@ -331,8 +331,6 @@ class CRM_Case_Form_CustomDataTest extends CiviCaseTestCase {
 
   /**
    * Convert to locale currency format for purposes of these tests
-   * @param string $input
-   * @return string
    */
   private function convertCurrency(string $input): string {
     $conversion_table = [

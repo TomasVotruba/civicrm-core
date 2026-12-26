@@ -553,10 +553,6 @@ class CRM_Contact_BAO_GroupContactCacheTest extends CiviUnitTestCase {
 
   /**
    * Creates two entities: a Group and a SavedSearch
-   *
-   * @param array $params
-   *
-   * @return CRM_Contact_BAO_Group
    */
   protected function createSmartGroup(array $params): CRM_Contact_BAO_Group {
     $ssParams = ['form_values' => $params['formValues'], 'is_active' => 1];

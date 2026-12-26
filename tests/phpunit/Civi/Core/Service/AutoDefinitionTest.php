@@ -441,9 +441,6 @@ class AutoDefinitionTest extends \CiviUnitTestCase {
        */
       new class() extends AutoService {
 
-        /**
-         * @var array
-         */
         public array $log = [];
 
         #[CiviEventListener(event: 'civi.test.attribute_event', priority: 100)]
@@ -527,14 +524,8 @@ class AutoDefinitionTest extends \CiviUnitTestCase {
 
 class StandaloneEventListenerFixture {
 
-  /**
-   * @var array
-   */
   public static array $staticLog = [];
 
-  /**
-   * @var array
-   */
   public array $instanceLog = [];
 
   #[CiviEventListener(event: 'civi.test.standalone_event', priority: 100)]
@@ -551,9 +542,6 @@ class StandaloneEventListenerFixture {
 
 class FakeBaoEventListenerFixture extends \CRM_Core_DAO {
 
-  /**
-   * @var array
-   */
   public static array $staticLog = [];
 
   #[CiviEventListener(event: 'civi.test.fake_bao_event')]

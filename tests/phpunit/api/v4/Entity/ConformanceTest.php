@@ -273,11 +273,6 @@ class ConformanceTest extends Api4TestBase implements HookInterface {
     return (array) $actions;
   }
 
-  /**
-   * @param string $entityName
-   *
-   * @return array
-   */
   protected function checkCreation(string $entityName): array {
     $isReadOnly = $this->isReadOnly($entityName);
 

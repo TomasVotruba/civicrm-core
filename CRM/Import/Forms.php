@@ -61,11 +61,6 @@ class CRM_Import_Forms extends CRM_Core_Form {
     return $dateFormats;
   }
 
-  /**
-   * @param int $savedMappingID
-   *
-   * @return CRM_Import_Forms
-   */
   public function setSavedMappingID(int $savedMappingID): CRM_Import_Forms {
     $this->savedMappingID = $savedMappingID;
     return $this;
@@ -680,9 +675,6 @@ class CRM_Import_Forms extends CRM_Core_Form {
 
   /**
    * Get the url to download the relevant csv file.
-   * @param string $status
-   *
-   * @return string
    */
   protected function getDownloadURL(string $status): string {
     return CRM_Utils_System::url('civicrm/import/outcome', [

@@ -500,10 +500,6 @@ WHERE  id = %1";
    *
    * Quick config price sets have a simplified configuration on
    * contribution and event pages.
-   *
-   * @param int $priceSetID
-   *
-   * @return bool
    */
   public static function isQuickConfig(int $priceSetID): bool {
     return (bool) self::getCachedPriceSetDetail($priceSetID)['is_quick_config'];
@@ -623,10 +619,6 @@ WHERE  id = %1";
    *
    * We seem to be passing this array around in a painful way - presumably to avoid the hit
    * of loading it - so lets make it callable with caching.
-   *
-   * @param int $priceSetID
-   *
-   * @return array
    *
    * @noinspection PhpUnhandledExceptionInspection
    */

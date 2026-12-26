@@ -576,11 +576,6 @@ class CRM_Member_Form extends CRM_Contribute_Form_AbstractEditPayment {
   /**
    * Create a recurring contribution record.
    *
-   * @param array $contributionRecurParams
-   *
-   * @param int $membershipTypeID
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function processRecurringContribution(array $contributionRecurParams, int $membershipTypeID): array {
@@ -606,9 +601,6 @@ class CRM_Member_Form extends CRM_Contribute_Form_AbstractEditPayment {
   }
 
   /**
-   * @param int $contributionID
-   *
-   * @return void
    * @throws \CRM_Core_Exception
    */
   protected function createSoftCredit(int $contributionID): void {

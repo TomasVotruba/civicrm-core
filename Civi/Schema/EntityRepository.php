@@ -187,9 +187,6 @@ class EntityRepository {
    *
    * Everything else (table, class, fields, paths, indices) comes from the parent entity.
    *
-   * @param array $facadeTypes
-   * @param array $entities
-   * @return array
    * @throws \CRM_Core_Exception
    */
   private static function loadFacades(array $facadeTypes, array $entities): array {

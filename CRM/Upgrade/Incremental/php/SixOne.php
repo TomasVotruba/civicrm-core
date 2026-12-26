@@ -22,9 +22,6 @@
 class CRM_Upgrade_Incremental_php_SixOne extends CRM_Upgrade_Incremental_Base {
 
   /**
-   * @param string $importType
-   *
-   * @return int
    * @throws \CRM_Core_Exception
    */
   public static function getMappingTypeID(string $importType): int {

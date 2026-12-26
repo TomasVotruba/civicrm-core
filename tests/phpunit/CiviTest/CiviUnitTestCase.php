@@ -278,12 +278,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
     }
   }
 
-  /**
-   * @param array $formValues
-   * @param string $identifier
-   *
-   * @return void
-   */
   public function caseCreate(array $formValues, string $identifier): void {
     if (!CRM_Core_Session::getLoggedInContactID()) {
       $this->createLoggedInUser();
@@ -791,10 +785,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
 
   /**
    * Create membership.
-   *
-   * @param array $params
-   *
-   * @return int
    */
   public function contactMembershipCreate(array $params): int {
     if (isset($params['skipLineItem']) || ($params['version'] ?? 4) === 3) {
@@ -845,11 +835,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
     $result = $this->callAPISuccess('Membership', 'Delete', $deleteParams);
   }
 
-  /**
-   * @param string $name
-   *
-   * @return int
-   */
   public function membershipStatusCreate(string $name = 'test member status'): int {
     $params['name'] = $name;
     $params['start_event'] = 'start_date';
@@ -896,10 +881,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
 
   /**
    * Create a relationship type.
-   *
-   * @param array $params
-   *
-   * @return int
    */
   public function relationshipTypeCreate(array $params = []): int {
     $params = array_merge([
@@ -930,11 +911,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
     }
   }
 
-  /**
-   * @param array $params
-   *
-   * @return int
-   */
   public function paymentProcessorTypeCreate(array $params = []): int {
     $params = array_merge([
       'name' => 'API_Test_PP',
@@ -1458,12 +1434,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
    * Create a smart group.
    *
    * By default it will be a group of households.
-   *
-   * @param array $smartGroupParams
-   * @param array $groupParams
-   * @param string $contactType
-   *
-   * @return int
    */
   public function smartGroupCreate(array $smartGroupParams = [], array $groupParams = [], string $contactType = 'Household'): int {
     $smartGroupParams = array_merge(['form_values' => ['contact_type' => ['IN' => [$contactType]]]], $smartGroupParams);
@@ -1511,10 +1481,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
 
   /**
    * Create Activity.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   public function activityCreate(array $params = []): array {
     $params = array_merge([
@@ -2923,10 +2889,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
 
   /**
    * Create Financial Type.
-   *
-   * @param array $params
-   *
-   * @return array
    */
   protected function createFinancialType(array $params = []): array {
     return $this->callAPISuccess('FinancialType', 'create', array_merge($params,
@@ -2983,12 +2945,6 @@ class CiviUnitTestCaseCommon extends PHPUnit\Framework\TestCase {
 
   /**
    * Add Sales Tax Account for the financial type.
-   *
-   * @param int $financialTypeID
-   *
-   * @param array $accountParams
-   *
-   * @return CRM_Financial_DAO_EntityFinancialAccount
    *
    * @noinspection PhpDocMissingThrowsInspection
    */
@@ -4164,10 +4120,6 @@ WHERE table_schema = DATABASE()");
   /**
    * Get example data.
    *
-   * @param string $entity
-   * @param string $name
-   *
-   * @return array
    * @throws \CRM_Core_Exception
    */
   protected function getExampleData(string $entity, string $name): array {

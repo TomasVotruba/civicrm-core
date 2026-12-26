@@ -105,10 +105,6 @@ class CRM_Utils_Schema {
 
   /**
    * Sets the size property of a textfield.
-   *
-   * @param SimpleXMLElement $fieldXML
-   *
-   * @return string
    */
   public static function getSize(SimpleXMLElement $fieldXML): string {
     // Extract from <size> tag if supplied
@@ -193,10 +189,6 @@ class CRM_Utils_Schema {
    * Fallback used when field in schema xml is missing a title.
    *
    * TODO: Trigger a deprecation notice when this happens.
-   *
-   * @param string $name
-   *
-   * @return string
    */
   public static function composeTitle(string $name): string {
     $substitutions = [
@@ -220,9 +212,6 @@ class CRM_Utils_Schema {
 
   /**
    * Get the 'usage' property for a field.
-   *
-   * @param SimpleXMLElement $fieldXML
-   * @return array
    */
   public static function getFieldUsage(SimpleXMLElement $fieldXML): array {
     $import = self::toBool('import', $fieldXML) ?? FALSE;
